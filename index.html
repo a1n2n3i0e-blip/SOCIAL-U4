@@ -1,0 +1,2587 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>風之谷‧臺灣進行式｜南一六上社會 第四單元《臺灣進行式》</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Serif TC (繪本標題) & Noto Sans TC (清晰內文) -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ghibli-parchment: #FAF5E8;
+            --ghibli-moss: #3F6A4F;
+            --ghibli-sky: #4A8DB7;
+            --ghibli-terracotta: #C85A43;
+            --ghibli-honey: #D99B26;
+            --ghibli-wood: #5C4433;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--ghibli-parchment);
+            /* 宮崎駿水彩天空、森林綠與夕陽暖金的柔和暈染 */
+            background-image:
+                radial-gradient(ellipse at 12% 10%, rgba(124, 196, 224, 0.34) 0%, transparent 45%),
+                radial-gradient(ellipse at 88% 12%, rgba(244, 201, 122, 0.32) 0%, transparent 42%),
+                radial-gradient(ellipse at 18% 88%, rgba(114, 168, 124, 0.28) 0%, transparent 46%),
+                radial-gradient(ellipse at 85% 85%, rgba(226, 152, 120, 0.22) 0%, transparent 44%),
+                radial-gradient(rgba(92, 68, 51, 0.08) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+            min-height: 100vh;
+            color: #2F2A24;
+            overflow-x: hidden;
+        }
+
+        .font-story {
+            font-family: 'Noto Serif TC', serif;
+        }
+
+        /* 宮崎駿繪本木框卡片 */
+        .ghibli-card {
+            background: rgba(255, 253, 247, 0.94);
+            border: 3px solid #D8CBB3;
+            box-shadow: 0 7px 0 #C4B497, 0 14px 28px rgba(74, 58, 42, 0.09);
+        }
+
+        /* 溫潤手作感 3D 壓感按鈕 */
+        .btn-3d {
+            transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+            user-select: none;
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(4px);
+        }
+
+        /* 森林苔綠按鈕 */
+        .btn-3d-moss {
+            background: linear-gradient(180deg, #5B8E6D 0%, #3F6A4F 100%);
+            box-shadow: 0 5px 0 #2B4B37, 0 8px 16px rgba(63, 106, 79, 0.28);
+        }
+        .btn-3d-moss:active:not(:disabled) { box-shadow: 0 1px 0 #2B4B37; }
+
+        /* 天空之城蔚藍按鈕 */
+        .btn-3d-sky {
+            background: linear-gradient(180deg, #62A8CF 0%, #3B7FA8 100%);
+            box-shadow: 0 5px 0 #285B7B, 0 8px 16px rgba(59, 127, 168, 0.28);
+        }
+        .btn-3d-sky:active:not(:disabled) { box-shadow: 0 1px 0 #285B7B; }
+
+        /* 暖陽蜂蜜金按鈕 */
+        .btn-3d-honey {
+            background: linear-gradient(180deg, #F0B94B 0%, #D48D1E 100%);
+            box-shadow: 0 5px 0 #945F0E, 0 8px 16px rgba(212, 141, 30, 0.3);
+        }
+        .btn-3d-honey:active:not(:disabled) { box-shadow: 0 1px 0 #945F0E; }
+
+        /* 紅屋瓦陶土紅按鈕 */
+        .btn-3d-terra {
+            background: linear-gradient(180deg, #DC725B 0%, #B84A35 100%);
+            box-shadow: 0 5px 0 #823020, 0 8px 16px rgba(184, 74, 53, 0.26);
+        }
+        .btn-3d-terra:active:not(:disabled) { box-shadow: 0 1px 0 #823020; }
+
+        /* 橡木深棕按鈕 */
+        .btn-3d-wood {
+            background: linear-gradient(180deg, #6E5340 0%, #4D382A 100%);
+            box-shadow: 0 5px 0 #33241A, 0 8px 16px rgba(77, 56, 42, 0.24);
+        }
+        .btn-3d-wood:active:not(:disabled) { box-shadow: 0 1px 0 #33241A; }
+
+        /* 羊皮紙白按鈕 */
+        .btn-3d-cream {
+            background: #FFFDF8;
+            border: 2px solid #D4C5AA;
+            box-shadow: 0 4px 0 #C4B497;
+        }
+        .btn-3d-cream:active:not(:disabled) { box-shadow: 0 1px 0 #C4B497; }
+
+        /* 3D 翻轉卡包 */
+        .perspective-1200 { perspective: 1200px; }
+        .preserve-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+
+        @keyframes pack-wiggle {
+            0%, 100% { transform: rotate(-2deg) scale(1); }
+            50% { transform: rotate(2deg) scale(1.03); }
+        }
+        .animate-pack { animation: pack-wiggle 2s ease-in-out infinite; }
+
+        @keyframes float-gentle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .animate-float { animation: float-gentle 3.4s ease-in-out infinite; }
+
+        @keyframes cloud-drift {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(18px); }
+        }
+        .animate-cloud { animation: cloud-drift 9s ease-in-out infinite; }
+
+        /* 卡片星級柔光 */
+        @keyframes glow-ssr {
+            0%, 100% { box-shadow: 0 0 22px rgba(245, 190, 65, 0.9), 0 0 44px rgba(217, 145, 38, 0.55); }
+            50% { box-shadow: 0 0 38px rgba(245, 190, 65, 1), 0 0 68px rgba(217, 145, 38, 0.85); }
+        }
+        @keyframes glow-sr {
+            0%, 100% { box-shadow: 0 0 18px rgba(124, 196, 224, 0.85), 0 0 34px rgba(74, 141, 183, 0.45); }
+            50% { box-shadow: 0 0 30px rgba(162, 218, 240, 1), 0 0 50px rgba(74, 141, 183, 0.75); }
+        }
+        @keyframes glow-r {
+            0%, 100% { box-shadow: 0 0 14px rgba(139, 178, 128, 0.65), 0 0 26px rgba(63, 106, 79, 0.35); }
+            50% { box-shadow: 0 0 24px rgba(139, 178, 128, 0.9), 0 0 38px rgba(63, 106, 79, 0.55); }
+        }
+        .tier-SSR { animation: glow-ssr 2.2s infinite; }
+        .tier-SR { animation: glow-sr 2.4s infinite; }
+        .tier-R { animation: glow-r 2.6s infinite; }
+
+        /* 隱藏版水彩極光流光 */
+        @keyframes holo-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .holo-card {
+            background: linear-gradient(125deg, #FDE9A8, #F7D1C8, #C2E8F5, #C7EBD0, #E5D7F7, #FDE9A8);
+            background-size: 300% 300%;
+            animation: holo-shift 5s ease infinite, glow-ssr 2.2s infinite;
+        }
+
+        /* 彩帶與落葉慶祝畫布 */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 70;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-amber-950">
+
+    <!-- 慶祝特效畫布 -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- 背景漂浮雲朵裝飾 (純 SVG，不阻擋點擊) -->
+    <div class="fixed inset-x-0 top-16 pointer-events-none z-0 overflow-hidden opacity-55">
+        <svg class="w-40 h-16 absolute left-6 top-4 animate-cloud" viewBox="0 0 160 64" fill="none">
+            <path d="M26 52 H130 C142 52 150 44 150 34 C150 25 142 18 133 18 C130 8 119 2 106 4 C98 -2 82 -1 75 9 C64 4 48 10 45 22 C31 22 18 30 18 41 C18 47 21 52 26 52 Z" fill="#FFFFFF"/>
+        </svg>
+        <svg class="w-48 h-20 absolute right-8 top-8 animate-cloud" style="animation-delay: -4s;" viewBox="0 0 160 64" fill="none">
+            <path d="M26 52 H130 C142 52 150 44 150 34 C150 25 142 18 133 18 C130 8 119 2 106 4 C98 -2 82 -1 75 9 C64 4 48 10 45 22 C31 22 18 30 18 41 C18 47 21 52 26 52 Z" fill="#FFFFFF"/>
+        </svg>
+    </div>
+
+    <!-- 頂部導覽列 -->
+    <header class="sticky top-0 z-40 bg-[#FFFDF7]/90 backdrop-blur-md border-b-4 border-[#D5C6AA] shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Logo (作答鎖定時停用點擊) -->
+            <div id="nav-logo" class="flex items-center gap-3 cursor-pointer group" onclick="app.goHome()">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#5B8E6D] via-[#4A8DB7] to-[#D99B26] border-2 border-[#FFFDF7] shadow-md flex items-center justify-center text-2xl group-hover:scale-105 transition">
+                    🍃
+                </div>
+                <div>
+                    <h1 class="font-story text-lg sm:text-xl font-black text-[#2F4F3B] tracking-wide leading-tight">
+                        風之谷‧臺灣進行式
+                    </h1>
+                    <p id="nav-subtitle" class="text-xs font-bold text-[#6B5A47]">南一六上社會｜第四單元《臺灣進行式》</p>
+                </div>
+            </div>
+
+            <!-- 作答鎖定狀態提示 (僅在作答中顯示) -->
+            <div id="nav-lock-bar" class="hidden items-center gap-2 bg-[#FDF0EC] border-2 border-[#E4A899] px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-black text-[#9C3A27]">
+                <span>🔒 冒險測驗中（作答完畢前無法返回地圖）</span>
+                <span id="nav-lock-progress" class="bg-[#B84A35] text-white px-2 py-0.5 rounded-full text-xs">1/15</span>
+            </div>
+
+            <!-- 右側功能按鈕 -->
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <!-- 學生資訊膠囊 -->
+                <div id="nav-student-pill" class="hidden items-center gap-2 bg-[#EFF5EE] border-2 border-[#B8D1BA] px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold text-[#2F4F3B]">
+                    <span id="nav-student-text"></span>
+                    <button onclick="app.logoutStudent()" class="px-2 py-0.5 rounded-full bg-white hover:bg-[#FDF0EC] text-[#6B5A47] hover:text-[#B84A35] border border-[#C7D9C8] text-xs font-bold transition">
+                        切換學生
+                    </button>
+                </div>
+
+                <!-- 錯題題庫區按鈕 -->
+                <button id="nav-wrong-btn" onclick="app.openWrongBank()" class="hidden btn-3d btn-3d-terra text-white px-3.5 py-2 rounded-2xl font-black text-xs sm:text-sm items-center gap-1.5">
+                    <span>📖</span>
+                    <span class="hidden sm:inline">錯題筆記本</span>
+                    <span id="nav-wrong-count" class="bg-white text-[#9C3A27] px-1.5 py-0.5 rounded-full text-xs">0</span>
+                </button>
+
+                <!-- 圖鑑冊按鈕 -->
+                <button id="nav-album-btn" onclick="app.openAlbum()" class="hidden btn-3d btn-3d-honey text-white px-3.5 py-2 rounded-2xl font-black text-xs sm:text-sm items-center gap-1.5">
+                    <span>🃏</span>
+                    <span class="hidden sm:inline">繪本圖鑑</span>
+                    <span id="nav-album-count" class="bg-white text-[#945F0E] px-1.5 py-0.5 rounded-full text-xs">0/4</span>
+                </button>
+
+                <!-- 靜音開關 (作答中仍保留可用) -->
+                <button id="btn-sound" onclick="app.toggleSound()" class="btn-3d btn-3d-cream px-3 py-2 rounded-2xl text-[#5C4433] font-bold text-sm" title="開關音效">
+                    <span id="sound-icon">🔊</span>
+                </button>
+
+                <!-- 老師後台 -->
+                <button id="nav-teacher-btn" onclick="app.openTeacherLogin()" class="btn-3d btn-3d-wood text-white px-3.5 py-2 rounded-2xl font-black text-xs sm:text-sm flex items-center gap-1.5">
+                    <span>👩‍🏫</span>
+                    <span>老師後台</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 本機展示模式提示條 -->
+    <div id="demo-banner" class="hidden bg-[#FBF0D9] border-b-2 border-[#E3C68A] text-[#7D5618] text-xs font-bold text-center py-1.5 px-4 relative z-10">
+        🌿 目前為本機展示模式（未偵測到雲端資料庫設定），重新整理網頁後紀錄將會重置。
+    </div>
+
+    <!-- 主內容區 -->
+    <main class="max-w-5xl mx-auto px-4 py-6 sm:py-8 relative z-10">
+
+        <!-- ================= 1. 學生登入畫面 ================= -->
+        <section id="view-login" class="max-w-md mx-auto">
+            <div class="ghibli-card rounded-[2rem] p-6 sm:p-8 text-center">
+                <!-- 繪本風飛艇與山丘徽章 -->
+                <div class="w-28 h-28 mx-auto mb-4 rounded-full bg-gradient-to-b from-[#BCE3F5] via-[#E9F4E8] to-[#CBE0C3] border-4 border-white shadow-lg flex items-center justify-center animate-float">
+                    <svg viewBox="0 0 100 100" class="w-20 h-20">
+                        <ellipse cx="50" cy="40" rx="30" ry="16" fill="#DC725B" stroke="#5C4433" stroke-width="2.5"/>
+                        <path d="M22 40 H78" stroke="#FDE9A8" stroke-width="3.5"/>
+                        <path d="M76 34 L88 28 L86 40 L88 52 L76 46 Z" fill="#F0B94B" stroke="#5C4433" stroke-width="2"/>
+                        <rect x="40" y="57" width="20" height="10" rx="3" fill="#6E5340" stroke="#33241A" stroke-width="2"/>
+                        <line x1="44" y1="53" x2="44" y2="57" stroke="#5C4433" stroke-width="2"/>
+                        <line x1="56" y1="53" x2="56" y2="57" stroke="#5C4433" stroke-width="2"/>
+                        <path d="M10 82 Q50 66 90 82 L90 96 L10 96 Z" fill="#5B8E6D"/>
+                    </svg>
+                </div>
+
+                <h2 class="font-story text-2xl sm:text-3xl font-black text-[#2F4F3B] mb-2">啟程！臺灣進行式冒險</h2>
+                <p class="text-sm font-medium text-[#6B5A47] mb-6 leading-relaxed">
+                    搭上風之飛艇，穿梭第四單元 4 大故事關卡（共 60 題），收集 4 張水彩繪本圖鑑，解鎖「<strong>傳說隱藏版圖鑑</strong>」吧！
+                </p>
+
+                <form id="login-form" onsubmit="app.handleLogin(event)" class="space-y-4 text-left">
+                    <div>
+                        <label class="block text-sm font-black text-[#4D382A] mb-1.5">班級（可選 601~610 或自行輸入）</label>
+                        <input type="text" id="login-class" list="class-options" required placeholder="例如：601"
+                            class="w-full px-4 py-3 rounded-2xl border-2 border-[#D8CBB3] focus:border-[#4A8DB7] focus:ring-4 focus:ring-[#BCE3F5]/50 outline-none text-base font-bold bg-[#FFFDF8] transition">
+                        <datalist id="class-options">
+                            <option value="601"><option value="602"><option value="603"><option value="604"><option value="605">
+                            <option value="606"><option value="607"><option value="608"><option value="609"><option value="610">
+                        </datalist>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3">
+                        <div class="col-span-1">
+                            <label class="block text-sm font-black text-[#4D382A] mb-1.5">座號</label>
+                            <input type="number" id="login-seat" required min="1" max="50" placeholder="12"
+                                class="w-full px-4 py-3 rounded-2xl border-2 border-[#D8CBB3] focus:border-[#4A8DB7] focus:ring-4 focus:ring-[#BCE3F5]/50 outline-none text-base font-bold bg-[#FFFDF8] transition">
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-sm font-black text-[#4D382A] mb-1.5">姓名</label>
+                            <input type="text" id="login-name" required placeholder="請輸入真實姓名"
+                                class="w-full px-4 py-3 rounded-2xl border-2 border-[#D8CBB3] focus:border-[#4A8DB7] focus:ring-4 focus:ring-[#BCE3F5]/50 outline-none text-base font-bold bg-[#FFFDF8] transition">
+                        </div>
+                    </div>
+
+                    <div class="bg-[#EFF5EE] border-2 border-[#C3D8C0] rounded-2xl p-3.5 text-xs font-bold text-[#355942] space-y-1">
+                        <p class="text-[#233E2D]">🌿 冒險家約定：</p>
+                        <p>• 每關 <strong>15 題（限作答 1 次）</strong>，進入關卡後<strong>不可中途返回地圖</strong>。</p>
+                        <p>• 每關<strong>答錯 3 題以內</strong>即可抽卡；錯超過 3 題可到「<strong>錯題筆記本</strong>」複習全對後補抽！</p>
+                        <p>• 集滿 4 張水彩圖鑑，自動解鎖 <strong>UR 傳說隱藏版圖鑑</strong>！</p>
+                    </div>
+
+                    <button type="submit" id="btn-login" class="w-full btn-3d btn-3d-moss text-white py-3.5 rounded-2xl font-black text-lg tracking-wide">
+                        乘風出發！ →
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ================= 2. 探險地圖畫面 ================= -->
+        <section id="view-map" class="hidden space-y-6">
+            <!-- 玩家總覽儀表板 -->
+            <div class="ghibli-card rounded-[2rem] p-5 sm:p-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                            <span class="px-3 py-1 rounded-full bg-[#E6F1E6] text-[#2F593F] text-xs font-black">
+                                南一 115 六上社會・第四單元《臺灣進行式》
+                            </span>
+                            <span id="sync-badge" class="hidden px-3 py-1 rounded-full bg-[#E1F3EC] text-[#1D6B52] text-xs font-black">
+                                ✓ 成績已自動回傳給老師
+                            </span>
+                        </div>
+                        <h2 id="map-welcome" class="font-story text-2xl font-black text-[#2F4F3B]">歡迎回來！</h2>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+                        <div class="bg-[#EFF5EE] border-2 border-[#C2D8C0] rounded-2xl px-3 py-2 text-center">
+                            <div class="text-[11px] font-bold text-[#3F6A4F]">上篇平均</div>
+                            <div id="map-avg-p1" class="text-lg sm:text-xl font-black text-[#254431]">-</div>
+                        </div>
+                        <div class="bg-[#EBF4FA] border-2 border-[#BBD6E8] rounded-2xl px-3 py-2 text-center">
+                            <div class="text-[11px] font-bold text-[#3B7FA8]">下篇平均</div>
+                            <div id="map-avg-p2" class="text-lg sm:text-xl font-black text-[#245370]">-</div>
+                        </div>
+                        <div class="bg-[#FDF4E1] border-2 border-[#EBD09B] rounded-2xl px-3 py-2 text-center">
+                            <div class="text-[11px] font-bold text-[#945F0E]">總平均</div>
+                            <div id="map-avg-total" class="text-lg sm:text-xl font-black text-[#734707]">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 總進度條 -->
+                <div class="w-full h-5 bg-[#EFE8D8] rounded-full border-2 border-[#D8CBB3] overflow-hidden p-0.5">
+                    <div id="map-progress-bar" class="h-full rounded-full bg-gradient-to-r from-[#5B8E6D] via-[#5BA4CE] to-[#E6AE3C] transition-all duration-700" style="width: 0%"></div>
+                </div>
+                <div class="flex flex-wrap justify-between items-center text-xs font-bold text-[#6B5A47] mt-2 gap-2">
+                    <span id="map-progress-text">已完成 0 / 4 關（已收集 0 / 4 張圖鑑）</span>
+                    <span id="map-hidden-hint" class="text-[#B37412]">✨ 集滿 4 張繪本圖鑑即可解鎖隱藏版傳說圖鑑！</span>
+                </div>
+            </div>
+
+            <!-- 隱藏版已解鎖橫幅 -->
+            <div id="banner-master" class="hidden holo-card border-4 border-[#D99B26] rounded-[2rem] p-5 text-[#2F2A24] shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="text-4xl animate-bounce">👑</div>
+                    <div>
+                        <h3 class="font-story text-lg sm:text-xl font-black">恭喜集滿全部圖鑑，解鎖《天空之島‧福爾摩沙物語》！</h3>
+                        <p class="text-xs sm:text-sm font-bold text-[#4D382A]">你的第四單元所有成績皆已自動回傳給老師，快來領取通關證書吧！</p>
+                    </div>
+                </div>
+                <button onclick="app.openCertificate()" class="shrink-0 btn-3d btn-3d-honey text-white px-5 py-2.5 rounded-2xl font-black text-sm">
+                    📜 查看大師通關證書
+                </button>
+            </div>
+
+            <!-- 上篇：4-1 多元族群的共榮 & 4-2 開創友善的社會 -->
+            <div class="space-y-3">
+                <div class="flex items-center justify-between px-1">
+                    <h3 class="font-story text-lg sm:text-xl font-black text-[#2F4F3B] flex items-center gap-2">
+                        <span class="px-2.5 h-8 rounded-xl bg-[#3F6A4F] text-white text-xs sm:text-sm font-sans flex items-center justify-center">4-1・4-2</span>
+                        多元族群的共榮 & 開創友善的社會
+                    </h3>
+                    <span id="unit-p1-status" class="text-xs font-black px-3 py-1 rounded-full bg-[#EFE8D8] text-[#6B5A47]">進行中</span>
+                </div>
+                <div id="grid-unit-p1" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+            </div>
+
+            <!-- 下篇：4-3 與世界做朋友 & 探究實作 -->
+            <div class="space-y-3 pt-2">
+                <div class="flex items-center justify-between px-1">
+                    <h3 class="font-story text-lg sm:text-xl font-black text-[#285B7B] flex items-center gap-2">
+                        <span class="px-2.5 h-8 rounded-xl bg-[#3B7FA8] text-white text-xs sm:text-sm font-sans flex items-center justify-center">4-3・探究</span>
+                        與世界做朋友 & 國際災難援助
+                    </h3>
+                    <span id="unit-p2-status" class="text-xs font-black px-3 py-1 rounded-full bg-[#EFE8D8] text-[#6B5A47]">進行中</span>
+                </div>
+                <div id="grid-unit-p2" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+            </div>
+        </section>
+
+        <!-- ================= 3. 測驗答題與解析畫面 ================= -->
+        <section id="view-quiz" class="hidden max-w-3xl mx-auto">
+            <div class="ghibli-card rounded-[2rem] overflow-hidden">
+                <!-- 標頭 -->
+                <div id="quiz-header" class="bg-gradient-to-r from-[#4A7C59] to-[#3B6B4F] text-white p-5 sm:p-6 flex items-center justify-between gap-3">
+                    <div>
+                        <span id="quiz-badge" class="inline-block px-3 py-1 rounded-full bg-white/25 text-xs font-black mb-1">關卡 1</span>
+                        <h2 id="quiz-title" class="font-story text-xl sm:text-2xl font-black">森林族群物語</h2>
+                    </div>
+                    <!-- 作答中隱藏此按鈕，僅在結算/解析模式顯示 -->
+                    <button id="btn-quiz-back-map" onclick="app.showMap()" class="hidden btn-3d btn-3d-cream text-[#4D382A] px-4 py-2 rounded-2xl text-xs sm:text-sm font-black">
+                        返回地圖
+                    </button>
+                </div>
+
+                <!-- 單題作答區 -->
+                <div id="quiz-play-area" class="p-5 sm:p-8">
+                    <div class="flex items-center justify-between mb-3">
+                        <span id="quiz-counter" class="text-sm font-black text-[#2F4F3B] bg-[#EFF5EE] border border-[#C2D8C0] px-3 py-1 rounded-full">第 1 題 / 共 15 題</span>
+                        <div id="quiz-dots" class="flex gap-1 flex-wrap justify-end max-w-[60%]"></div>
+                    </div>
+
+                    <!-- 題號進度條 -->
+                    <div class="w-full h-3 bg-[#EFE8D8] rounded-full overflow-hidden mb-5 border border-[#D8CBB3]">
+                        <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-[#5B8E6D] to-[#4A8DB7] transition-all duration-300" style="width: 0%"></div>
+                    </div>
+
+                    <!-- 題目卡片 -->
+                    <div class="bg-[#FDF8EC] border-2 border-[#E4D3B2] rounded-2xl p-5 sm:p-6 mb-6">
+                        <p id="quiz-q-text" class="text-lg sm:text-xl font-black text-[#2F2A24] leading-relaxed"></p>
+                    </div>
+
+                    <!-- 選項區 -->
+                    <div id="quiz-options" class="mb-6"></div>
+
+                    <!-- 即時回饋與課本重點解析 -->
+                    <div id="quiz-feedback" class="hidden rounded-2xl p-5 border-2 mb-6">
+                        <div id="quiz-fb-title" class="text-lg font-black mb-1.5"></div>
+                        <p id="quiz-fb-exp" class="text-sm sm:text-base font-medium leading-relaxed"></p>
+                    </div>
+
+                    <!-- 下一題按鈕 -->
+                    <div class="flex justify-end">
+                        <button id="btn-quiz-next" onclick="app.nextQuestion()" class="hidden btn-3d btn-3d-sky text-white px-7 py-3 rounded-2xl font-black text-base">
+                            下一題 →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 結算與題目解析回顧區（作答完畢後顯示） -->
+                <div id="quiz-review-area" class="hidden p-5 sm:p-8 space-y-6">
+                    <div id="review-summary-card" class="bg-[#EFF5EE] border-2 border-[#C2D8C0] rounded-2xl p-5 space-y-4">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span id="review-lock-tag" class="text-xs font-black text-[#3F6A4F]">🔒 本關已完成並鎖定</span>
+                                    <span class="px-2 py-0.5 rounded-full bg-[#DCF0E6] text-[#1D6B52] text-[11px] font-black">✓ 成績已回傳</span>
+                                </div>
+                                <div class="text-2xl sm:text-3xl font-black text-[#2F2A24] mt-1">
+                                    得分：<span id="review-score" class="text-[#3F6A4F]">100</span> 分
+                                    <span id="review-wrong-summary" class="text-sm font-black text-[#6B5A47] ml-2">（答對 15 題 / 答錯 0 題）</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-2.5">
+                                <button id="btn-review-gacha" onclick="app.openGachaFromReview()" class="hidden btn-3d btn-3d-honey text-white px-5 py-3 rounded-2xl font-black text-sm animate-bounce">
+                                    🎴 立即抽卡！
+                                </button>
+                                <button id="btn-review-wrongbank" onclick="app.openWrongBank(app.activeStageId)" class="hidden btn-3d btn-3d-terra text-white px-5 py-3 rounded-2xl font-black text-sm">
+                                    📖 前往錯題筆記本
+                                </button>
+                                <button onclick="app.showMap()" class="btn-3d btn-3d-wood text-white px-5 py-3 rounded-2xl font-black text-sm">
+                                    返回探險地圖
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 抽卡資格判定提示訊息 -->
+                        <div id="review-gacha-status-msg" class="rounded-xl p-3.5 text-sm font-black border-2"></div>
+                    </div>
+
+                    <div id="review-list" class="space-y-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 3.5 錯題筆記本畫面 ================= -->
+        <section id="view-wrong-bank" class="hidden space-y-6">
+            <div class="ghibli-card rounded-[2rem] p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-story text-2xl font-black text-[#2F4F3B] flex items-center gap-2">
+                        <span>📖</span> 旅人的錯題筆記本與補抽挑戰
+                    </h2>
+                    <p class="text-sm font-medium text-[#6B5A47] mt-1">
+                        複習各關卡答錯的題目與課本解析。若因錯超過 3 題無法抽卡，只要將該關錯題複習至 <strong>100% 全對</strong>，即可立即補抽本關繪本圖鑑！
+                    </p>
+                </div>
+                <button onclick="app.showMap()" class="shrink-0 btn-3d btn-3d-moss text-white px-5 py-2.5 rounded-2xl font-black text-sm">
+                    ← 返回探險地圖
+                </button>
+            </div>
+
+            <!-- 四關分頁標籤 -->
+            <div id="wrong-tabs" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+
+            <!-- 當前分頁錯題內容 -->
+            <div id="wrong-content" class="ghibli-card rounded-[2rem] p-5 sm:p-6 space-y-5"></div>
+        </section>
+
+        <!-- ================= 4. 繪本圖鑑冊畫面 ================= -->
+        <section id="view-album" class="hidden space-y-6">
+            <div class="ghibli-card rounded-[2rem] p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-story text-2xl font-black text-[#2F4F3B] flex items-center gap-2">
+                        <span>🎨</span> 宮崎駿風‧臺灣繪本圖鑑冊
+                    </h2>
+                    <p class="text-sm font-medium text-[#6B5A47] mt-1">
+                        每關限抽 1 次（保證不重複）。依作答表現獲得 <strong>SSR 暖陽金卡(全對)</strong>、<strong>SR 天空銀卡(錯 1~3 題)</strong> 或 <strong>R 森林葉卡(錯題全對補抽)</strong>！
+                    </p>
+                </div>
+                <button onclick="app.showMap()" class="btn-3d btn-3d-moss text-white px-5 py-2.5 rounded-2xl font-black text-sm">
+                    ← 返回探險地圖
+                </button>
+            </div>
+
+            <!-- 4 張常駐圖鑑 -->
+            <div id="album-normal-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+
+            <!-- 第 5 張：隱藏版傳說圖鑑 -->
+            <div id="album-hidden-slot" class="max-w-xl mx-auto"></div>
+        </section>
+
+        <!-- ================= 5. 老師管理後台畫面 ================= -->
+        <section id="view-teacher" class="hidden space-y-6">
+            <div class="bg-[#3E2E22] text-white rounded-[2rem] p-5 sm:p-6 shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-4 border-[#6E5340]">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-[#5B8E6D]/40 text-[#D7F0DC] text-xs font-black mb-1.5">
+                        👩‍🏫 老師即時成績管理後台
+                    </span>
+                    <h2 class="font-story text-2xl font-black">第四單元《臺灣進行式》成績總覽</h2>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="app.toggleSheetPanel()" class="btn-3d btn-3d-honey text-white px-4 py-2.5 rounded-2xl font-black text-sm flex items-center gap-1.5">
+                        <span>📊</span> 連結 Google 試算表
+                    </button>
+                    <button onclick="app.exportCSV()" class="btn-3d btn-3d-moss text-white px-4 py-2.5 rounded-2xl font-black text-sm flex items-center gap-1.5">
+                        <span>📥</span> 匯出 Excel (CSV)
+                    </button>
+                    <button onclick="app.exitTeacher()" class="btn-3d btn-3d-terra text-white px-4 py-2.5 rounded-2xl font-black text-sm">
+                        離開後台
+                    </button>
+                </div>
+            </div>
+
+            <!-- Google 試算表串接與一鍵複製程式碼區塊 -->
+            <div id="teacher-sheet-panel" class="bg-[#FFFDF7] rounded-3xl p-5 sm:p-6 border-2 border-[#D99B26] shadow-sm space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-[#FDF0D5] text-[#8A5608] text-xs font-black">📊 試算表自動回傳</span>
+                            <span id="sheet-status-badge" class="px-2.5 py-0.5 rounded-full bg-[#EFE8D8] text-[#6B5A47] text-xs font-black">尚未設定網址</span>
+                        </div>
+                        <h3 class="font-story text-lg font-black text-[#2F4F3B] mt-1">連結 Google 試算表（第四單元專用）</h3>
+                        <p class="text-xs font-bold text-[#6B5A47] mt-0.5">
+                            在試算表點選「擴充功能 → Apps Script」，複製下方程式碼貼上並部署為「網頁應用程式（誰可以存取：所有人）」，再把網址貼回這裡即可自動回傳成績！
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 shrink-0">
+                        <button id="btn-copy-gas" onclick="app.copyAppsScript()" class="btn-3d btn-3d-honey text-white px-4 py-2.5 rounded-2xl font-black text-xs sm:text-sm flex items-center gap-1.5">
+                            <span>📋</span> <span id="copy-gas-label">一鍵複製程式碼</span>
+                        </button>
+                        <button onclick="app.toggleGasPreview()" class="btn-3d btn-3d-cream text-[#4D382A] px-3.5 py-2.5 rounded-2xl font-black text-xs sm:text-sm">
+                            👁️ 檢視程式碼
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Apps Script 程式碼折疊預覽區 -->
+                <div id="gas-code-preview" class="hidden bg-[#2A221B] rounded-2xl p-4 overflow-x-auto border border-[#5C4433]">
+                    <pre class="text-xs text-[#A7E0B8] font-mono leading-relaxed"><code id="gas-code-content"></code></pre>
+                </div>
+
+                <!-- 試算表網址輸入與測試列 -->
+                <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                    <input type="url" id="sheet-url-input" placeholder="請貼上部署後的網址（https://script.google.com/macros/s/.../exec）"
+                        class="flex-1 px-4 py-2.5 rounded-2xl border-2 border-[#D8CBB3] focus:border-[#D99B26] outline-none text-sm font-bold bg-white">
+                    <div class="flex gap-2 shrink-0">
+                        <button onclick="app.saveSheetUrl()" class="btn-3d btn-3d-moss text-white px-4 py-2.5 rounded-2xl font-black text-xs sm:text-sm">
+                            💾 儲存連結
+                        </button>
+                        <button onclick="app.testSheetUrl()" class="btn-3d btn-3d-sky text-white px-4 py-2.5 rounded-2xl font-black text-xs sm:text-sm">
+                            🚀 測試回傳
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 即時統計看板 -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-[#FFFDF7] rounded-2xl p-4 border-2 border-[#D8CBB3] shadow-sm">
+                    <div class="text-xs font-bold text-[#6B5A47]">已參與 / 全四關完成人數</div>
+                    <div id="t-stat-done" class="text-2xl font-black text-[#2F2A24] mt-1">0 / 0</div>
+                </div>
+                <div class="bg-[#FFFDF7] rounded-2xl p-4 border-2 border-[#D8CBB3] shadow-sm">
+                    <div class="text-xs font-bold text-[#6B5A47]">全班總平均分</div>
+                    <div id="t-stat-avg" class="text-2xl font-black text-[#3F6A4F] mt-1">0 分</div>
+                </div>
+                <div class="bg-[#FFFDF7] rounded-2xl p-4 border-2 border-[#D8CBB3] shadow-sm">
+                    <div class="text-xs font-bold text-[#6B5A47]">上篇(4-1/4-2) / 下篇(4-3) 平均</div>
+                    <div id="t-stat-units" class="text-lg font-black text-[#3B7FA8] mt-1.5">- / -</div>
+                </div>
+                <div class="bg-[#FFFDF7] rounded-2xl p-4 border-2 border-[#D8CBB3] shadow-sm">
+                    <div class="text-xs font-bold text-[#6B5A47]">解鎖隱藏版圖鑑人數</div>
+                    <div id="t-stat-hidden" class="text-2xl font-black text-[#C48114] mt-1">0 人 👑</div>
+                </div>
+            </div>
+
+            <!-- 篩選與排序列 -->
+            <div class="bg-[#FFFDF7] rounded-2xl p-4 border-2 border-[#D8CBB3] shadow-sm flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-3">
+                    <label class="text-sm font-black text-[#4D382A]">班級篩選：</label>
+                    <select id="t-filter-class" onchange="app.renderTeacherTable()" class="px-3 py-2 rounded-xl border-2 border-[#D8CBB3] text-sm font-bold bg-white outline-none focus:border-[#4A8DB7]">
+                        <option value="ALL">全部班級</option>
+                    </select>
+
+                    <label class="text-sm font-black text-[#4D382A] ml-1">排序：</label>
+                    <select id="t-sort" onchange="app.renderTeacherTable()" class="px-3 py-2 rounded-xl border-2 border-[#D8CBB3] text-sm font-bold bg-white outline-none focus:border-[#4A8DB7]">
+                        <option value="seat">依座號（小→大）</option>
+                        <option value="avg_desc">依總平均（高→低）</option>
+                        <option value="avg_asc">依總平均（低→高）</option>
+                        <option value="time_desc">依更新時間（新→舊）</option>
+                    </select>
+                </div>
+                <div class="text-xs font-bold text-[#2F6F4E] flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#3F8E62] animate-pulse"></span>
+                    雲端即時同步中
+                </div>
+            </div>
+
+            <!-- 成績表格 -->
+            <div class="bg-[#FFFDF7] rounded-3xl border-2 border-[#D8CBB3] shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse whitespace-nowrap">
+                        <thead>
+                            <tr class="bg-[#F4EDE0] border-b-2 border-[#D8CBB3] text-xs font-black text-[#4D382A]">
+                                <th class="p-3.5">班級</th>
+                                <th class="p-3.5">座號</th>
+                                <th class="p-3.5">姓名</th>
+                                <th class="p-3.5 text-center">4-1/2是非(錯題)</th>
+                                <th class="p-3.5 text-center">4-1/2選擇(錯題)</th>
+                                <th class="p-3.5 text-center bg-[#E8F2E8] text-[#2F593F]">上篇平均</th>
+                                <th class="p-3.5 text-center">4-3是非(錯題)</th>
+                                <th class="p-3.5 text-center">4-3選擇(錯題)</th>
+                                <th class="p-3.5 text-center bg-[#E6F2FA] text-[#285B7B]">下篇平均</th>
+                                <th class="p-3.5 text-center bg-[#FCF1DA] text-[#8A5608]">總平均</th>
+                                <th class="p-3.5">錯題複習狀態</th>
+                                <th class="p-3.5">圖鑑進度</th>
+                                <th class="p-3.5">最後更新時間</th>
+                                <th class="p-3.5 text-center">管理</th>
+                            </tr>
+                        </thead>
+                        <tbody id="t-table-body" class="divide-y divide-[#EDE4D3] text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= 互動彈窗區 ================= -->
+
+    <!-- 3D 抽卡彈窗 -->
+    <div id="modal-gacha" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#231C16]/80 backdrop-blur-sm p-4">
+        <div class="max-w-sm w-full text-center">
+            <div class="inline-block px-4 py-1 rounded-full bg-[#F0B94B] text-[#3E2A08] font-black text-xs mb-2 shadow">
+                🍃 本關專屬水彩繪本卡包（限抽 1 次）
+            </div>
+            <h3 id="gacha-heading" class="font-story text-2xl font-black text-white mb-1 drop-shadow">打開風之信封！</h3>
+            <p id="gacha-sub" class="text-[#D8EFE2] text-sm font-bold mb-6">點擊下方繪本卡包，揭曉你的水彩圖鑑</p>
+
+            <div class="perspective-1200 w-72 h-[25.5rem] mx-auto cursor-pointer" onclick="app.flipGachaCard()">
+                <div id="gacha-card-3d" class="relative w-full h-full transition-transform duration-700 preserve-3d">
+                    <!-- 卡包封面 -->
+                    <div class="absolute inset-0 backface-hidden rounded-[2rem] bg-gradient-to-br from-[#3F6A4F] via-[#3B7FA8] to-[#2B4B37] border-4 border-[#F0B94B] shadow-2xl flex flex-col items-center justify-center p-6 text-white animate-pack">
+                        <div class="w-full border-b-2 border-dashed border-[#F0B94B]/80 pb-3 mb-5 text-xs font-black tracking-widest text-[#FCE4A6]">
+                            ✂️ 點擊翻開繪本圖鑑 ✂️
+                        </div>
+                        <div class="w-24 h-24 rounded-full bg-white/15 flex items-center justify-center text-5xl mb-4 shadow-inner">
+                            🍃
+                        </div>
+                        <div class="font-story text-xl font-black tracking-wider">臺灣進行式‧繪本卡</div>
+                        <div class="text-xs text-[#D8EFE2] mt-2 px-3 py-1 rounded-full bg-black/25 font-bold">依本關表現決定閃卡星級</div>
+                    </div>
+
+                    <!-- 卡面內容 -->
+                    <div id="gacha-card-back" class="absolute inset-0 backface-hidden rotate-y-180 rounded-[2rem] bg-[#FFFDF7] border-4 p-5 flex flex-col items-center justify-between text-center"></div>
+                </div>
+            </div>
+
+            <button id="btn-gacha-done" onclick="app.closeGacha()" class="hidden mt-7 btn-3d btn-3d-honey text-white px-8 py-3 rounded-2xl font-black text-lg">
+                ✨ 收進繪本圖鑑冊！
+            </button>
+        </div>
+    </div>
+
+    <!-- 隱藏版傳說圖鑑降臨彈窗 -->
+    <div id="modal-hidden-unlock" class="fixed inset-0 z-60 hidden items-center justify-center bg-[#1F1A14]/90 backdrop-blur-md p-4">
+        <div class="max-w-md w-full text-center">
+            <div class="inline-block px-4 py-1.5 rounded-full bg-gradient-to-r from-[#F0B94B] via-[#DC725B] to-[#62A8CF] text-white font-black text-xs mb-3 animate-bounce shadow-lg">
+                👑 4/4 圖鑑全收集達成・傳說隱藏版降臨！
+            </div>
+            <h3 class="font-story text-2xl sm:text-3xl font-black text-white mb-4 drop-shadow">傳說隱藏版圖鑑解鎖！</h3>
+
+            <div class="holo-card rounded-[2rem] border-4 border-[#E5A935] p-6 text-[#2F2A24] shadow-2xl mb-6">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="px-3 py-1 rounded-full bg-[#3E2E22] text-[#FDE9A8] text-xs font-black">UR 隱藏版</span>
+                    <span class="text-xs font-black text-[#4D382A]">★★★★★</span>
+                </div>
+                <div id="hidden-card-svg" class="flex justify-center my-2"></div>
+                <h4 class="font-story text-2xl font-black text-[#2F2A24] mb-1">天空之島‧福爾摩沙物語</h4>
+                <p class="text-xs sm:text-sm font-bold text-[#3E2E22] bg-white/80 rounded-xl p-3 leading-relaxed">
+                    從吉安的稻風、多元族群的飲食與友善包容的社會，到乘風飛向世界的經貿與人道情誼——你已寫下最動人的臺灣進行式！
+                </p>
+            </div>
+
+            <button onclick="app.closeHiddenUnlockAndShowCert()" class="w-full btn-3d btn-3d-honey text-white py-3.5 rounded-2xl font-black text-lg">
+                🏆 領取「世界公民探險通關證書」
+            </button>
+        </div>
+    </div>
+
+    <!-- 通關證書彈窗 -->
+    <div id="modal-cert" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#231C16]/80 backdrop-blur-sm p-4">
+        <div class="bg-[#FAF5E8] rounded-[2rem] max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border-4 border-[#D99B26]">
+            <div class="text-5xl mb-2 animate-bounce">🏆</div>
+            <div class="inline-block px-3.5 py-1 rounded-full bg-[#DCF0E6] text-[#1D6B52] font-black text-xs mb-2">
+                ✓ 第四單元成績已全數回傳給老師
+            </div>
+            <h3 class="font-story text-2xl font-black text-[#2F4F3B]">世界公民探險通關證書</h3>
+            <p class="text-xs font-bold text-[#A66E14] mb-5">南一六上社會 第四單元《臺灣進行式》</p>
+
+            <div class="bg-[#FFFDF7] rounded-2xl p-4 border-2 border-[#E4D3B2] text-left space-y-2 text-sm mb-6">
+                <div class="flex justify-between"><span class="text-[#6B5A47] font-bold">冒險家：</span><span id="cert-student" class="font-black text-[#2F2A24]"></span></div>
+                <div class="flex justify-between"><span class="text-[#6B5A47] font-bold">上篇（4-1・4-2）平均：</span><span id="cert-p1" class="font-black text-[#3F6A4F]"></span></div>
+                <div class="flex justify-between"><span class="text-[#6B5A47] font-bold">下篇（4-3・探究）平均：</span><span id="cert-p2" class="font-black text-[#3B7FA8]"></span></div>
+                <div class="border-t-2 border-dashed border-[#E4D3B2] pt-2 mt-2 flex justify-between text-base">
+                    <span class="font-black text-[#4D382A]">第四單元總平均：</span>
+                    <span id="cert-total" class="font-black text-[#B87314]"></span>
+                </div>
+                <div class="flex justify-between pt-1">
+                    <span class="text-[#6B5A47] font-bold">繪本圖鑑：</span>
+                    <span class="font-black text-[#2F6F4E]">4/4 + 隱藏版👑</span>
+                </div>
+            </div>
+
+            <button onclick="app.closeCertificate()" class="w-full btn-3d btn-3d-moss text-white py-3.5 rounded-2xl font-black text-lg">
+                太棒了！返回探險地圖
+            </button>
+        </div>
+    </div>
+
+    <!-- 老師密碼登入彈窗（不顯示任何密碼提示） -->
+    <div id="modal-teacher-login" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#231C16]/75 backdrop-blur-sm p-4">
+        <div class="bg-[#FFFDF7] rounded-[2rem] max-w-sm w-full p-6 shadow-2xl border-4 border-[#D8CBB3]">
+            <h3 class="font-story text-xl font-black text-[#2F4F3B] mb-1">👩‍🏫 老師後台登入</h3>
+            <p class="text-xs font-bold text-[#6B5A47] mb-4">請輸入管理密碼以查看全班即時成績</p>
+            <form onsubmit="app.handleTeacherLogin(event)" class="space-y-4">
+                <div>
+                    <input type="password" id="teacher-pwd" required placeholder="請輸入密碼"
+                        class="w-full px-4 py-3 rounded-2xl border-2 border-[#D8CBB3] focus:border-[#4A8DB7] outline-none text-center text-lg font-black tracking-widest bg-white">
+                </div>
+                <div class="flex gap-2">
+                    <button type="button" onclick="app.closeTeacherLogin()" class="flex-1 btn-3d btn-3d-cream py-2.5 rounded-2xl text-[#4D382A] font-black text-sm">取消</button>
+                    <button type="submit" class="flex-1 btn-3d btn-3d-wood py-2.5 rounded-2xl text-white font-black text-sm">進入後台</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 自訂確認視窗 -->
+    <div id="modal-confirm" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#231C16]/75 backdrop-blur-sm p-4">
+        <div class="bg-[#FFFDF7] rounded-[2rem] max-w-sm w-full p-6 shadow-2xl border-4 border-[#D8CBB3] text-center">
+            <div class="text-4xl mb-2">⚠️</div>
+            <h3 id="confirm-title" class="font-story text-xl font-black text-[#2F2A24] mb-2">確認操作</h3>
+            <p id="confirm-desc" class="text-sm font-medium text-[#6B5A47] mb-6"></p>
+            <div class="flex gap-3">
+                <button onclick="app.closeConfirm()" class="flex-1 btn-3d btn-3d-cream py-2.5 rounded-2xl text-[#4D382A] font-black text-sm">取消</button>
+                <button id="btn-confirm-yes" class="flex-1 btn-3d btn-3d-terra py-2.5 rounded-2xl text-white font-black text-sm">確定執行</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 浮動 Toast -->
+    <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-[#3E2E22] text-[#FFFDF7] text-sm font-black shadow-2xl border-2 border-[#D99B26]"></div>
+
+    <!-- ================= Firebase 與核心遊戲程式 ================= -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ==========================================
+        // 1. 完整 60 題精準題庫（南一六上社會第四單元課本 p.68～89）
+        // ==========================================
+        const STAGES = [
+            {
+                id: 1,
+                part: 'p1',
+                type: 'tf',
+                title: '4-1・4-2 是非題《森林族群物語》',
+                subtitle: '多元族群共榮與友善社會（15 題）',
+                icon: '🌿',
+                headerGrad: 'from-[#4E7E5D] to-[#365C43]',
+                badgeClass: 'bg-[#E6F1E6] text-[#2F593F]',
+                cardId: 'card_1',
+                questions: [
+                    { q: "花蓮縣吉安鄉早期是阿美族部落，日治時期官方在此建立日本人移民村，街道呈現如棋盤般整齊的特色。", answer: true, exp: "課本 p.68、70，吉安鄉最早為阿美族部落，日治時期也建立日本移民村並招募客家人開墾。" },
+                    { q: "位在花蓮縣吉安鄉的「吉安慶修院」，是臺灣現存最完整的日式寺院，早期為日本移民村的信仰中心。", answer: true, exp: "課本 p.68、70，慶修院為當時移民村信仰中心，現為知名觀光景點。" },
+                    { q: "傳統農業社會中的臺灣人非常流行吃牛肉，因此牛肉麵早在清代以前就已經是臺灣家家戶戶常見的日常料理。", answer: false, exp: "課本 p.71，傳統農業社會並無吃牛肉的習慣，直到民國 38 年軍人與家眷來臺帶來麵食文化，才逐漸發展出牛肉麵。" },
+                    { q: "臺式紅燒牛肉麵是由思念家鄉辣味的四川老兵使用豆瓣醬烹煮演變而來，而清燉牛肉麵則源於伊斯蘭的清燉牛肉麵。", answer: true, exp: "課本 p.71 牛肉麵小故事，呈現了族群交流融合出的臺灣特色美食。" },
+                    { q: "高雄市在日治時期修築高雄港與戰後設置加工區後，吸引許多澎湖移民前來定居，當地的「文武聖殿」就是澎湖移民建造的澎湖廟。", answer: true, exp: "課本 p.72，文武聖殿由澎湖移民建造，至今仍為高雄重要的民間信仰中心。" },
+                    { q: "高雄市鳳山區的「黃埔新村」是臺灣第一代眷村之一，也是高雄在戰後作為軍事重鎮的具體象徵，目前已登錄為文化景觀。", answer: true, exp: "課本 p.73，黃埔新村保留了眷村生活與歷史地景，已登錄為文化景觀。" },
+                    { q: "南投縣清境地區一年一度的「清境火把節」，是源自於日治時期日本移民村的傳統祭典。", answer: false, exp: "課本 p.73，清境火把節源自中國西南地區少數民族的傳統節日，由民國 50 年代撤退來臺的雲南國軍帶來。" },
+                    { q: "根據民國 115 年 2 月統計，臺灣外籍配偶國籍比例中，人數最多的是「中國及港澳」（64%），其次是「越南」（20%）。", answer: true, exp: "課本 p.74 外籍配偶國籍比例分布圖，前兩名為中國及港澳（64%）與越南（20%）。" },
+                    { q: "原籍烏克蘭的新住民「瑞莎」創立韻律體操協會培育臺灣選手；原籍土耳其的「吳鳳」曾獲得金鐘獎最佳行腳節目主持人。", answer: true, exp: "課本 p.74，新住民跨越國界與語言，在各領域為臺灣帶來多元面貌與傑出貢獻。" },
+                    { q: "臺中「東協廣場」舊稱第一廣場，自從臺中市政府於民國 99 年遷移後，至今仍是一座無人造訪的空城。", answer: false, exp: "課本 p.75，後來成為移工假日集合地點，吸引新住民與臺灣人開店，轉型為熱鬧的東南亞特色商圈「東協廣場」。" },
+                    { q: "日治時期的「蔡阿信」是少數前往日本留學的女性，也是臺灣第一位女醫師。", answer: true, exp: "課本 p.76，日治時期女性獲得較多受教育機會，蔡阿信成為臺灣第一位女醫師。" },
+                    { q: "依據我國《性別平等工作法》，寶寶 0 到 3 歲期間，只有媽媽可以申請育嬰假，爸爸不能申請。", answer: false, exp: "課本 p.77，寶寶 0-3 歲期間，嬰兒父母「雙方」都可以申請育嬰假，最多可請 2 年。" },
+                    { q: "以性別特質貶低或嘲笑同學的外表與舉止，只是一種無傷大雅的玩笑，不會構成霸凌。", answer: false, exp: "課本 p.77，以性別貶低或嘲笑他人不僅傷害對方、破壞人際關係，甚至可能構成霸凌。" },
+                    { q: "直到現在，我國政府仍然規定原住民族辦理國民身分證時「只能」使用漢名，不得使用族語名字。", answer: false, exp: "課本 p.78，現今政府已修法保障原住民族姓名權，身分證上可使用族語名拼音與漢名並列、漢字音譯或單列族語名文字。" },
+                    { q: "為了維護身心障礙者的權益，公共空間設置無障礙坡道、學校更換一字型門把，且視障者可以帶著導盲犬進出公共場所。", answer: true, exp: "課本 p.79，透過教育、立法與無障礙設施，逐步保障身心障礙者的生活權益。" }
+                ]
+            },
+            {
+                id: 2,
+                part: 'p1',
+                type: 'mc',
+                title: '4-1・4-2 選擇題《友善共榮之丘》',
+                subtitle: '多元族群共榮與友善社會（15 題）',
+                icon: '🏡',
+                headerGrad: 'from-[#688B58] to-[#3F6A4F]',
+                badgeClass: 'bg-[#E9F2E4] text-[#355939]',
+                cardId: 'card_2',
+                questions: [
+                    { q: "花蓮縣吉安鄉的吉安溪出海口，曾是漢人與日本移民上岸之處，現在被規畫為「客家移民歷史廊道」，並使用哪一句標語來紀念先民？", options: ["媽祖的庇佑", "慶修院的祝福", "伯公的叮嚀", "祖靈的呼喚"], answer: 2, exp: "課本 p.70，吉安溪出海口現規畫為客家移民歷史廊道，使用「伯公的叮嚀」為標語。" },
+                    { q: "在課本介紹的多元族群特色飲食中，魯凱族的傳統美食「abai（阿拜）」屬於哪一類族群的飲食文化？", options: ["原住民族傳統飲食", "漢人來臺開墾引入", "現代跨國通婚帶來的異國風味", "日治時期移民村料理"], answer: 0, exp: "課本 p.71，魯凱族 abai（阿拜）屬於生活在臺灣的原住民族傳統飲食。" },
+                    { q: "關於高雄市與澎湖移民之間的密切關係，下列哪一項敘述「正確」？", options: ["澎湖移民只在高雄從事農業，不參與政治", "高雄街上完全找不到澎湖海鮮餐廳", "文武聖殿是由日本移民建造的神社", "首屆民選高雄市市長也是澎湖人"], answer: 3, exp: "課本 p.72，澎湖同鄉人士在高雄推動教育文化、參與政治，首屆民選高雄市市長也是澎湖人。" },
+                    { q: "民國 50 年代，曾在泰國、緬甸邊界駐守的國軍撤退來臺，因為大部分來自雲南高山地區，政府將他們安置在哪裡從事農墾開發？", options: ["花蓮縣吉安鄉", "南投縣仁愛鄉（今清境農場）", "高雄市鹽埕區", "臺中市中區"], answer: 1, exp: "課本 p.73，政府將來自雲南高山地區的國軍安置在南投縣仁愛鄉（今清境農場）從事農墾。" },
+                    { q: "下列哪一位新住民編撰了「臺灣、越南重要法律名詞對照表」，幫助越南新住民和移工了解臺灣法律、保障自身權益？", options: ["吳鳳", "瑞莎", "陳玉水", "蔡阿信"], answer: 2, exp: "課本 p.74，原籍越南的陳玉水編撰法律名詞對照表，協助越南新住民與移工保障自身權益。" },
+                    { q: "臺中市政府在將第一廣場更名為「東協廣場」的同時，也推動附近哪兩條河川的整治，為民眾帶來新的生活空間與文化交流機會？", options: ["綠川與柳川", "淡水河與基隆河", "愛河與高屏溪", "濁水溪與曾文溪"], answer: 0, exp: "課本 p.75，政府將此地更名為東協廣場，並推動附近的綠川及柳川整治。" },
+                    { q: "關於臺灣女性權益與社會角色的演變，依照時間先後順序排列，下列何者正確？", options: ["解嚴後女性團體爭取權益 → 早期女孩在家協助家務 → 日治時期女性受教育機會增加", "早期女孩多在家協助家務 → 日治時期女性受教育機會增加 → 民國 50 年代女性進入工廠工作 → 民國 76 年解嚴後女性團體爭取權益", "民國 50 年代女性進入工廠 → 早期女孩在家協助家務 → 解嚴後爭取權益", "日治時期女性受教育 → 早期女孩在家協助家務 → 民國 50 年代進入工廠"], answer: 1, exp: "課本 p.76 女性意識抬頭時間軸：早期 → 日治時期 → 民國 50 年代 → 民國 76 年解嚴後。" },
+                    { q: "依據我國《性別平等工作法》的規定，家中有年幼子女需要照顧時，員工每年最多可請幾日「家庭照顧假」（以事假計算）？", options: ["2 日", "3 日", "5 日", "7 日"], answer: 3, exp: "課本 p.77，性別平等工作法保障家庭照顧假每年最多可請 7 日。" },
+                    { q: "公共場所設置「性別友善廁所（ALL GENDER RESTROOM）」最主要的目的是什麼？", options: ["只提供給小朋友使用", "節省建築物的用水量", "保障多元性別者的使用需求，營造性別友善環境", "限制男性或女性進入"], answer: 2, exp: "課本 p.77，性別友善廁所能保障多元性別者的使用需求，展現尊重差異的精神。" },
+                    { q: "課本中提到一位經歷過不同政權統治時期的泰雅族長者，他一生中曾經被迫擁有哪三種不同語言的名字？", options: ["泰雅名、英文名、越南名", "泰雅名、日本名、漢名", "漢名、法文名、西班牙名", "日本名、韓文名、英文名"], answer: 1, exp: "課本 p.78，日治時期須用日文拼寫，戰後早期要求改漢名，因此長者同時有泰雅名、日本名與漢名。" },
+                    { q: "學校將原本的「圓形門把」更換為「一字型門把」，主要是為了方便哪一個族群使用？", options: ["手部不便者", "視障者與導盲犬", "外籍觀光客", "高齡駕駛人"], answer: 0, exp: "課本 p.79，將圓形門把換為一字型門把，可方便手部不便者輕鬆開門。" },
+                    { q: "關於課本中「多元飲食與生活記憶」的說明，為什麼飲食特別容易讓我們觀察到不同族群的歷史軌跡？", options: ["因為臺灣只有一種飲食文化", "因為飲食每年只在過年時出現一次", "因為所有餐廳都只賣漢人料理", "相較特定時節的節慶或需一定人數的聚落，飲食在日常生活中最容易觀察，且承載族群與個人記憶"], answer: 3, exp: "課本 p.71，飲食在日常生活中格外容易觀察，承載著族群與個人生命記憶中的滋味。" },
+                    { q: "戰後撤退來臺的軍民在各地建立「眷村」，下列哪一項最符合課本描述的早期眷村建築風景？", options: ["玻璃帷幕摩天大樓", "紅磚搭建的矮平房與可以養雞鴨的竹籬笆", "石板屋與高腳屋", "歐式城堡與護城河"], answer: 1, exp: "課本 p.73，眷村常見紅磚矮平房與可以養雞鴨的竹籬笆，成為臺灣獨特的建築風景。" },
+                    { q: "在校園裡如果看到有同學因為性別氣質或外表與他人不同而遭到嘲笑，下列哪一種做法最正確？", options: ["跟著大家一起起鬨嘲笑", "假裝沒看到直接走開", "尊重每個人的獨特模樣，適時給予關心並制止不友善行為", "拍下影片上傳網路"], answer: 2, exp: "課本 p.77，每種性別特質都有優點，我們應破除刻板印象、尊重每個人的模樣。" },
+                    { q: "公車上設置「輪椅停靠區」雖然會讓一般乘客的座位變少，但社會仍推行這項措施，最主要的原因是什麼？", options: ["保障行動不便者安全搭車的權益，展現社會的尊重與包容", "為了讓公車行駛速度更快", "因為一般乘客都不喜歡坐座位", "為了減少公車的冷氣耗電量"], answer: 0, exp: "課本 p.79，在多元並強調個人權益的社會中，尊重與包容弱勢需求才能維持友善環境。" }
+                ]
+            },
+            {
+                id: 3,
+                part: 'p2',
+                type: 'tf',
+                title: '4-3 是非題《天空之城航線》',
+                subtitle: '與世界做朋友與國際援助（15 題）',
+                icon: '☁️',
+                headerGrad: 'from-[#5698BE] to-[#346B8E]',
+                badgeClass: 'bg-[#E6F2FA] text-[#285B7B]',
+                cardId: 'card_3',
+                questions: [
+                    { q: "「聯合國」成立於西元 1945 年（民國 34 年）第二次世界大戰結束後，目的是防止戰爭再度發生，並促進各國之間的溝通。", answer: true, exp: "課本 p.80，聯合國於二戰後由多國共同成立，致力於維持和平與國際溝通。" },
+                    { q: "我國自民國 60 年退出聯合國後，就再也無法與世界各國進行任何經濟、文化或體育交流。", answer: false, exp: "課本 p.80，雖面臨外交困境，我國仍與多國保持經濟文化交流，並積極參與運動賽事與救難合作。" },
+                    { q: "我國退出聯合國後，為了讓選手能繼續參加奧運，與國際奧會溝通後，改用中華奧會會旗並以「中華台北」名義參賽。", answer: true, exp: "課本 p.80 中華奧會會旗小故事，讓臺灣選手得以持續在奧運舞台發光發熱。" },
+                    { q: "「國際合作發展基金會（TaiwanICDF）」是我國政府設立的對外援助機構，曾協助友邦引進再生能源系統與建立數位教育環境。", answer: true, exp: "課本 p.81，國合會負責規畫執行技術協助、人道援助與永續發展推廣等計畫。" },
+                    { q: "臺灣民間組織「台灣路竹會」曾前往非洲國家為當地居民義診，展現臺灣民間參與國際人道關懷的活力。", answer: true, exp: "課本 p.81，除政府外，民間組織與個人也積極投入國際體育、醫療與環保活動。" },
+                    { q: "我國已經在民國 80 年加入亞太經濟合作會議（APEC），並在民國 91 年成為世界貿易組織（WTO）的正式會員。", answer: true, exp: "課本 p.82，我國積極參與國際經貿組織，拓展對外貿易合作。" },
+                    { q: "「關稅」是指政府對本國出口到外國的禮物所發放的獎金，關稅越高，外國消費者買到的商品就越便宜。", answer: false, exp: "課本 p.82，關稅是政府對「進口貨物」徵收的稅金，課徵關稅會使商品在進口國的售價變高。" },
+                    { q: "臺灣製的腳踏車原售價 20,000 元，出口美國若被課徵 20% 進口關稅，在美國售價會提高至 24,000 元，使美國消費者需花更多錢購買。", answer: true, exp: "課本 p.82 關稅的影響圖解，20,000 元加上 20% 關稅即為 24,000 元。" },
+                    { q: "我國在西元 2021 年（民國 110 年）提出加入「跨太平洋夥伴全面進步協定（CPTPP）」的申請，目前已經成為正式成員國。", answer: false, exp: "課本 p.83，我國目前為「申請加入」狀態，成為會員必須獲得全體會員國一致同意，仍是一大挑戰。" },
+                    { q: "西元 2020 年新冠疫情爆發之初，我國政府與民間積極捐贈口罩等醫療物資給世界各國，展現「Taiwan Can Help」的精神。", answer: true, exp: "課本 p.84，疫情初期臺灣捐贈口罩與防護裝備，向世界伸出援手。" },
+                    { q: "後來當我國短缺新冠疫苗時，美國、日本、捷克等非邦交國家也捐贈疫苗協助我國度過難關，展現國際間的互助情誼。", answer: true, exp: "課本 p.84-85，彼此相互幫忙讓臺灣與各國之間的關係更加緊密。" },
+                    { q: "西元 2011 年日本發生 311 大地震時，臺灣政府整合搜救、民間發起募款，日本仙台因而刻下「絆」字紀念碑感念臺灣友誼。", answer: true, exp: "課本 p.85，仙台的「絆」字紀念碑見證了臺日之間患難見真情的深厚友誼。" },
+                    { q: "西元 2024 年 1 月 1 日，日本能登地區發生大地震，後續引發海嘯及大火，摧毀了當地人的家園。", answer: true, exp: "課本 p.86 探究實作，以日本能登大地震為例探討重大災難的國際援助。" },
+                    { q: "當國內外發生重大災難時，小學生因為無法出國救援，所以完全沒有任何方式可以關心或幫助災民。", answer: false, exp: "課本 p.88，小學生可以依自身能力選擇寫信鼓勵災民等適合的方式表達關懷。" },
+                    { q: "捐贈物資給缺水嚴重的災區時，應該大量捐贈非常辣的泡麵，才能幫助災民補充熱量。", answer: false, exp: "課本 p.89，捐贈太辣的泡麵會讓災民更口渴，使缺水情況更嚴重，捐贈前應站在災民立場思考。" }
+                ]
+            },
+            {
+                id: 4,
+                part: 'p2',
+                type: 'mc',
+                title: '4-3 選擇題《世界之絆冒險》',
+                subtitle: '與世界做朋友與國際援助（15 題）',
+                icon: '⛵',
+                headerGrad: 'from-[#3B7FA8] to-[#2C567A]',
+                badgeClass: 'bg-[#E4EEF7] text-[#244A69]',
+                cardId: 'card_4',
+                questions: [
+                    { q: "西元 1964 年（民國 53 年）東京奧運時，我國以中華民國國旗進場；後來在哪一件歷史事件後，我國改用中華奧會會旗參賽？", options: ["民國 38 年政府遷臺", "民國 60 年退出聯合國", "民國 76 年解嚴", "民國 91 年加入 WTO"], answer: 1, exp: "課本 p.80，我國於民國 60 年退出聯合國後無法以國旗參賽，改用中華奧會會旗與「中華台北」名義出賽。" },
+                    { q: "下列哪一個行動屬於臺灣「民間組織或志工」參與國際事務的例子？", options: ["政府與國際奧會談判", "政府申請加入 CPTPP", "外交部協助國人撤離災區", "台灣路竹會前往非洲義診、臺灣志工參與國際環保組織海洋保護"], answer: 3, exp: "課本 p.81，台灣路竹會義診與臺灣志工投入國際環保組織，屬於民間參與國際活動。" },
+                    { q: "為了「降低關稅、促進商品自由流通與公平競爭」而成立的國際經貿組織是什麼？", options: ["世界貿易組織（WTO）", "聯合國（UN）", "國際奧林匹克委員會（IOC）", "台灣路竹會"], answer: 0, exp: "課本 p.82，WTO 成立目的是降低關稅、促進商品自由流通與公平競爭。" },
+                    { q: "下列哪一個國際組織是為了促進「亞洲與太平洋地區」貿易合作而成立，且我國於民國 80 年即已加入？", options: ["聯合國（UN）", "世界衛生組織（WHO）", "亞太經濟合作會議（APEC）", "跨太平洋夥伴全面進步協定（CPTPP）"], answer: 2, exp: "課本 p.82，APEC 旨在促進亞太地區貿易合作，我國已於民國 80 年加入。" },
+                    { q: "政府對進口貨物徵收「關稅」的主要目的為何？", options: ["讓外國商品在國內賣得更便宜", "禁止所有商品進出口", "鼓勵民眾只買外國貨", "保護本國產業及增加國家財政收入"], answer: 3, exp: "課本 p.82，關稅是為了保護本國產業及增加國家財政收入，對進口貨物徵收的稅金。" },
+                    { q: "如果各國都為了保護自己的廠商，對進口貨物徵收不合理的高額關稅，最可能造成什麼影響？", options: ["全球商品流通更順暢、物價變便宜", "消費者須花更多錢購買進口商品，且容易加深國際貿易的衝突與對立", "所有國家都不再需要國際貿易", "每個國家的出口量都會大幅增加"], answer: 1, exp: "課本 p.82-83，高額關稅會讓消費者負擔變重，也容易加深國際貿易衝突與對立。" },
+                    { q: "根據課本 p.83 的「CPTPP 成員國地圖」，下列哪一組國家「全部」都已經是 CPTPP 的正式成員國？", options: ["臺灣、中國、印尼", "烏克蘭、烏拉圭、厄瓜多", "日本、英國、加拿大、澳洲", "美國、韓國、泰國"], answer: 2, exp: "課本 p.83 地圖，橘色標示的正式成員國包含日本、英國、加拿大、澳洲、紐西蘭、新加坡等。" },
+                    { q: "我國積極申請加入「跨太平洋夥伴全面進步協定（CPTPP）」，面臨的最大入會挑戰條件之一是什麼？", options: ["必須獲得全體會員國的一致同意", "必須放棄所有農產品出口", "必須先退出 WTO 才能申請", "必須將首都遷至太平洋島嶼"], answer: 0, exp: "課本 p.83，成為 CPTPP 會員的條件之一是必須獲得全體會員國一致同意。" },
+                    { q: "西元 2020 年新冠疫情爆發時，我國捐贈各國的醫療物資箱上印著哪一句英文標語，象徵臺灣願意向世界伸出援手？", options: ["Welcome to Taiwan", "Made in Taiwan", "Thank You World", "Taiwan Can Help"], answer: 3, exp: "課本 p.84，物資箱上印有「Taiwan Can Help」，象徵臺灣積極協助世界對抗疫情。" },
+                    { q: "日本仙台市為了感謝臺灣在 2011 年 311 大地震時的熱心支援，特別在紀念碑上刻下哪一個漢字，象徵兩國之間深厚的情誼？", options: ["勇", "絆", "靜", "強"], answer: 1, exp: "課本 p.85，仙台紀念碑上刻有「絆」字，代表人與人、國與國之間緊密相連的情誼。" },
+                    { q: "在課本「探究實作」中，面對日本能登地區大地震，若要蒐集災區狀況與政府援助資訊，下列哪一項「不是」課本建議的資料蒐集方法？", options: ["上網搜尋（如外交部全球資訊網）", "訪問長輩過去參與賑災的經驗", "自己憑空編造災區新聞", "查閱報章雜誌"], answer: 2, exp: "課本 p.87，蒐集資料可透過上網搜尋、訪問長輩與查閱報章雜誌，不可憑空編造。" },
+                    { q: "在課本 p.87 的「訪問紀錄」中，長輩「南伯」在西元 1999 年臺灣九二一大地震時採取捐贈物資行動；另一位「艾莉絲」在西元 2023 年哪一場災難時捐款給國際救援組織？", options: ["南亞大海嘯", "日本 311 大地震", "日本能登大地震", "土耳其大地震"], answer: 3, exp: "課本 p.87 訪問紀錄表，艾莉絲在西元 2023 年土耳其大地震時捐款給負責救援的國際組織。" },
+                    { q: "在課本 p.88 的探究實作分析中，身為小學生且家中經濟狀況普通，無法出國協助災區重建，下列哪一項是最符合自身能力的行動選擇？", options: ["寫信鼓勵災民，給予精神上的支持與溫暖", "獨自買機票飛往災區修理水電", "向銀行借大筆資金捐款", "什麼都不了解就隨意在網路上募款"], answer: 0, exp: "課本 p.88，考量自身年齡與能力，透過寫信鼓勵災民是小學生合適且溫暖的行動。" },
+                    { q: "關於探究實作的「行動省思」，為什麼捐贈金錢給「不知名的團體」可能會產生問題？", options: ["因為不知名團體一定會把錢加倍退還", "因為無法掌握捐款資金是否真正幫助到災民", "因為政府禁止民眾捐錢", "因為災區完全不需要資金重建"], answer: 1, exp: "課本 p.89，衝動捐款給不知名團體可能無法掌握資金流向，反而無法真正幫助災民。" },
+                    { q: "經過第四單元的學習，身為「世界公民」的一員，我們在面對多元文化與國際災難時應抱持什麼態度？", options: ["只關心自己的國家，不理會其他地區的困境", "認為只有單一族群的文化才值得保留", "尊重多元、包容差異，並在能力所及下與世界共享苦難、互助共榮", "衝動捐贈家裡不要的舊物資，不需考慮災民需求"], answer: 2, exp: "課本 p.84-85、89，尊重多元、理性包容並善盡世界公民責任，能為世界帶來更多溫暖。" }
+                ]
+            }
+        ];
+
+        // ==========================================
+        // 2. 宮崎駿水彩繪本風 4 張常駐圖鑑 + 1 張 UR 隱藏版傳說圖鑑
+        // ==========================================
+        const CARDS = {
+            card_1: {
+                id: 'card_1', stageId: 1,
+                name: '吉安稻風與慶修院',
+                tag: '4-1 多元族群的歷史足跡',
+                desc: '微風吹過花蓮吉安的棋盤街道、阿美族野菜市集與日式木造慶修院，映照出多元族群共存的溫柔風景。',
+                svg: `<svg viewBox="0 0 120 120" class="w-28 h-28">
+                    <circle cx="60" cy="60" r="54" fill="#E8F4F8"/>
+                    <path d="M18 34 Q32 24 44 34 Q54 28 64 36 H18 Z" fill="#FFFFFF" opacity="0.9"/>
+                    <path d="M10 82 Q60 66 110 82 L110 112 L10 112 Z" fill="#6F9F72"/>
+                    <path d="M14 92 Q60 78 106 92 L106 112 L14 112 Z" fill="#E6B84C"/>
+                    <path d="M28 64 L60 40 L92 64 Z" fill="#6E5340" stroke="#3E2E22" stroke-width="2.5"/>
+                    <path d="M36 58 L60 41 L84 58 Z" fill="#8C6B54"/>
+                    <rect x="38" y="64" width="44" height="22" fill="#FFF8EA" stroke="#5C4433" stroke-width="2"/>
+                    <rect x="52" y="68" width="16" height="18" fill="#3B6E8C"/>
+                    <circle cx="26" cy="70" r="10" fill="#4E7E5D"/>
+                    <circle cx="94" cy="70" r="10" fill="#4E7E5D"/>
+                </svg>`
+            },
+            card_2: {
+                id: 'card_2', stageId: 2,
+                name: '星光友善之丘',
+                tag: '4-2 性別平等與友善社會',
+                desc: '山丘上的小鎮掛滿彩旗，無障礙石階與溫暖燈火迎接著每位不同族群、性別與身心需求的旅人。',
+                svg: `<svg viewBox="0 0 120 120" class="w-28 h-28">
+                    <circle cx="60" cy="60" r="54" fill="#FDF3DC"/>
+                    <circle cx="88" cy="30" r="11" fill="#F0B94B"/>
+                    <path d="M10 84 Q55 56 110 84 L110 112 L10 112 Z" fill="#5B8E6D"/>
+                    <path d="M44 110 Q56 86 68 74 Q74 86 64 110 Z" fill="#E8DCC6"/>
+                    <rect x="28" y="54" width="24" height="24" rx="2" fill="#FFFDF7" stroke="#5C4433" stroke-width="2"/>
+                    <path d="M24 56 L40 42 L56 56 Z" fill="#DC725B" stroke="#5C4433" stroke-width="2"/>
+                    <rect x="36" y="62" width="8" height="8" fill="#FDE9A8" stroke="#5C4433" stroke-width="1.5"/>
+                    <rect x="66" y="50" width="24" height="26" rx="2" fill="#FFFDF7" stroke="#5C4433" stroke-width="2"/>
+                    <path d="M62 52 L78 38 L94 52 Z" fill="#5698BE" stroke="#5C4433" stroke-width="2"/>
+                    <rect x="74" y="58" width="8" height="8" fill="#FDE9A8" stroke="#5C4433" stroke-width="1.5"/>
+                    <path d="M24 38 Q60 50 96 36" stroke="#8C6B54" stroke-width="1.5" fill="none"/>
+                    <polygon points="36,41 42,42 39,49" fill="#DC725B"/>
+                    <polygon points="56,45 62,45 59,52" fill="#F0B94B"/>
+                    <polygon points="76,42 82,41 80,48" fill="#5698BE"/>
+                </svg>`
+            },
+            card_3: {
+                id: 'card_3', stageId: 3,
+                name: '雲端飛艇‧世界航線',
+                tag: '4-3 國際經貿與外交突破',
+                desc: '乘著信風的紅色飛艇穿越層層白雲，帶著臺灣的創意、誠信與經貿實力，飛向世界的每一個角落！',
+                svg: `<svg viewBox="0 0 120 120" class="w-28 h-28">
+                    <circle cx="60" cy="60" r="54" fill="#CBE7F5"/>
+                    <path d="M14 82 Q30 70 46 80 Q62 66 80 78 Q98 72 108 86 L108 112 L14 112 Z" fill="#FFFFFF"/>
+                    <ellipse cx="58" cy="48" rx="32" ry="17" fill="#DC725B" stroke="#4D382A" stroke-width="2.5"/>
+                    <path d="M27 48 H89" stroke="#FDE9A8" stroke-width="4"/>
+                    <path d="M86 41 L100 35 L98 48 L100 61 L86 55 Z" fill="#F0B94B" stroke="#4D382A" stroke-width="2"/>
+                    <rect x="46" y="66" width="24" height="11" rx="3" fill="#6E5340" stroke="#33241A" stroke-width="2"/>
+                    <line x1="51" y1="62" x2="51" y2="66" stroke="#4D382A" stroke-width="2"/>
+                    <line x1="65" y1="62" x2="65" y2="66" stroke="#4D382A" stroke-width="2"/>
+                    <circle cx="54" cy="71" r="2" fill="#FDE9A8"/>
+                    <circle cx="62" cy="71" r="2" fill="#FDE9A8"/>
+                </svg>`
+            },
+            card_4: {
+                id: 'card_4', stageId: 4,
+                name: '微風之絆‧守護之燈',
+                tag: '4-3 國際互助與世界公民',
+                desc: '一盞寫著「絆」字的暖光天燈漂浮在星空與海浪之上，將「Taiwan Can Help」的善良傳遞給全世界。',
+                svg: `<svg viewBox="0 0 120 120" class="w-28 h-28">
+                    <circle cx="60" cy="60" r="54" fill="#2A4D69"/>
+                    <circle cx="30" cy="30" r="2.2" fill="#FDE9A8"/>
+                    <circle cx="90" cy="28" r="2.5" fill="#FDE9A8"/>
+                    <circle cx="84" cy="48" r="1.8" fill="#FFFFFF"/>
+                    <circle cx="34" cy="52" r="1.8" fill="#FFFFFF"/>
+                    <path d="M10 88 Q35 78 60 88 T110 88 L110 112 L10 112 Z" fill="#4A8DB7"/>
+                    <path d="M40 32 Q60 22 80 32 L74 68 Q60 74 46 68 Z" fill="#F5C056" stroke="#FFFDF7" stroke-width="2"/>
+                    <ellipse cx="60" cy="50" rx="13" ry="15" fill="#FFF3C4" opacity="0.7"/>
+                    <text x="60" y="57" text-anchor="middle" font-size="20" font-weight="900" fill="#8C3320" font-family="Noto Serif TC, serif">絆</text>
+                </svg>`
+            },
+            hidden: {
+                id: 'hidden',
+                name: '天空之島‧福爾摩沙物語',
+                tag: 'UR 隱藏版｜傳說繪本圖鑑',
+                svg: `<svg viewBox="0 0 140 140" class="w-32 h-32">
+                    <defs>
+                        <linearGradient id="ghibliIsland" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#5B8E6D"/>
+                            <stop offset="50%" stop-color="#62A8CF"/>
+                            <stop offset="100%" stop-color="#F0B94B"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="70" cy="70" r="64" fill="#FFFDF7" fill-opacity="0.88" stroke="#D99B26" stroke-width="4"/>
+                    <path d="M22 96 Q44 82 70 92 Q96 80 118 96 Q98 114 70 116 Q42 114 22 96 Z" fill="#FFFFFF" opacity="0.95"/>
+                    <path d="M74 22 C84 30 88 46 84 68 C80 90 74 106 66 114 C58 106 52 90 54 68 C56 44 64 28 74 22 Z" fill="url(#ghibliIsland)" stroke="#3E2E22" stroke-width="3"/>
+                    <circle cx="70" cy="48" r="5" fill="#FFF3C4"/>
+                    <circle cx="67" cy="68" r="5" fill="#FFF3C4"/>
+                    <circle cx="66" cy="88" r="5" fill="#FFF3C4"/>
+                    <path d="M26 42 L30 50 L38 52 L30 54 L26 62 L22 54 L14 52 L22 50 Z" fill="#F0B94B"/>
+                    <path d="M112 40 L115 46 L121 48 L115 50 L112 56 L109 50 L103 48 L109 46 Z" fill="#DC725B"/>
+                </svg>`
+            }
+        };
+
+        // 依表現回傳卡片框色與等級（全對 SSR、錯 1~3 題 SR、錯題全對補抽 R 森林葉卡）
+        function getCardTierByPerformance(wrongCount, viaWrongReview = false) {
+            if (viaWrongReview) {
+                return { code: 'R', label: 'R 森林葉卡（努力之星）', stars: '★', bg: 'from-[#EFF5EE] via-[#F7FAF5] to-[#E2ECE0]', border: 'border-[#5B8E6D]', badge: 'bg-[#3F6A4F]' };
+            }
+            if (wrongCount === 0) {
+                return { code: 'SSR', label: 'SSR 暖陽金卡', stars: '★★★', bg: 'from-[#FDF3D7] via-[#FFFBF0] to-[#F7DFAA]', border: 'border-[#D99B26]', badge: 'bg-gradient-to-r from-[#D99B26] to-[#C85A43]' };
+            }
+            return { code: 'SR', label: 'SR 天空銀卡', stars: '★★', bg: 'from-[#E9F4FA] via-[#F7FBFD] to-[#D4E9F5]', border: 'border-[#4A8DB7]', badge: 'bg-gradient-to-r from-[#4A8DB7] to-[#3B6E8C]' };
+        }
+
+        // ==========================================
+        // 3. Web Audio API 溫潤五聲音階音效引擎（宮崎駿風）
+        // ==========================================
+        const audio = {
+            ctx: null,
+            enabled: true,
+            init() {
+                if (!this.ctx) {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    if (Ctx) this.ctx = new Ctx();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+            },
+            tone(freq, dur, type = 'sine', delay = 0, vol = 0.12) {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+                gain.gain.setValueAtTime(vol, this.ctx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + dur);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(this.ctx.currentTime + delay);
+                osc.stop(this.ctx.currentTime + delay + dur);
+            },
+            click() { this.tone(587.33, 0.08, 'sine', 0, 0.07); },
+            correct() {
+                this.tone(523.25, 0.16, 'sine', 0, 0.13);
+                this.tone(659.25, 0.16, 'sine', 0.09, 0.13);
+                this.tone(783.99, 0.28, 'triangle', 0.18, 0.14);
+            },
+            wrong() {
+                this.tone(261.63, 0.18, 'triangle', 0, 0.09);
+                this.tone(220.00, 0.24, 'triangle', 0.14, 0.09);
+            },
+            gacha(code) {
+                const notes = code === 'SSR' ? [523, 587, 659, 784, 1046] : (code === 'SR' ? [440, 523, 659, 784] : [392, 440, 523]);
+                notes.forEach((f, i) => this.tone(f, 0.28, 'sine', i * 0.09, 0.13));
+            },
+            hiddenUnlock() {
+                [523, 587, 659, 784, 880, 1046, 1318].forEach((f, i) => this.tone(f, 0.32, 'sine', i * 0.09, 0.15));
+            }
+        };
+
+        // ==========================================
+        // 4. Canvas 落葉與金粉彩帶特效
+        // ==========================================
+        function launchConfetti(count = 100) {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const colors = ['#F0B94B', '#5B8E6D', '#62A8CF', '#DC725B', '#FCE4A6', '#9BC59D'];
+            const pieces = Array.from({ length: count }, () => ({
+                x: Math.random() * canvas.width,
+                y: -20 - Math.random() * 140,
+                w: 8 + Math.random() * 6,
+                h: 6 + Math.random() * 6,
+                vx: (Math.random() - 0.5) * 4.5,
+                vy: 2.5 + Math.random() * 4,
+                rot: Math.random() * 360,
+                vRot: (Math.random() - 0.5) * 8,
+                color: colors[Math.floor(Math.random() * colors.length)]
+            }));
+
+            let frame = 0;
+            function step() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                pieces.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.rot += p.vRot;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rot * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, p.w / 2, p.h / 2.2, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                });
+                frame++;
+                if (frame < 150) requestAnimationFrame(step);
+                else ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+            step();
+        }
+
+        // ==========================================
+        // 5. Firebase 初始化（安全降級至記憶體模式，使用獨立 students_unit4 集合）
+        // ==========================================
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let isCloud = false;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const COLLECTION_NAME = 'students_unit4';
+        const LOCAL_DB_KEY = "ghibli_taiwan_u4_students";
+        const memoryStore = (() => {
+            try {
+                const raw = localStorage.getItem(LOCAL_DB_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch {
+                return {};
+            }
+        })();
+
+        function persistLocalStore() {
+            try {
+                localStorage.setItem(LOCAL_DB_KEY, JSON.stringify(memoryStore));
+            } catch (e) {
+                console.warn("本機儲存略過：", e);
+            }
+        }
+
+        // 更新頂部連線狀態提示條（優先顯示 Google 試算表連線狀態）
+        function updateConnectionBanner() {
+            const banner = document.getElementById('demo-banner');
+            if (!banner) return;
+            if (activeSheetUrl) {
+                banner.className = "bg-[#E6F3EA] border-b-2 border-[#B3D8BE] text-[#1F5C3A] text-xs font-bold text-center py-1.5 px-4 relative z-10";
+                banner.textContent = "✅ 已連結 Google 試算表｜學生作答完成後將自動回傳成績給老師（本機也會自動保留紀錄）。";
+            } else if (!isCloud) {
+                banner.className = "bg-[#FBF0D9] border-b-2 border-[#E3C68A] text-[#7D5618] text-xs font-bold text-center py-1.5 px-4 relative z-10";
+                banner.textContent = "🌿 目前為本機模式（尚未設定 Google 試算表網址），請由老師後台設定連結以跨裝置收集成績。";
+            } else {
+                banner.classList.add('hidden');
+            }
+        }
+
+        // 已直接連結老師的第四單元 Google 試算表自動回傳網址
+        const DEFAULT_SHEET_URL = "https://script.google.com/macros/s/AKfycbwSuEitVKvr3zt_bja2nfjEGLdlnLRJ69goXtkfMRxbFzDUVNCo0TAPVEwBpE-6_UC0/exec";
+        const SHEET_STORAGE_KEY = "ghibli_taiwan_u4_sheet_url";
+        let activeSheetUrl = DEFAULT_SHEET_URL;
+
+        // 第四單元專屬 Google Apps Script 程式碼（供一鍵複製）
+        const UNIT4_APPS_SCRIPT = `function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+
+  // 如果試算表是空的，自動建立第四單元標題列
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow([
+      "班級", "座號", "姓名",
+      "4-1/4-2是非(錯題)", "4-1/4-2選擇(錯題)", "上篇平均",
+      "4-3是非(錯題)", "4-3選擇(錯題)", "下篇平均",
+      "總平均", "錯題複習狀態", "圖鑑進度", "最後更新時間"
+    ]);
+  }
+
+  // 解析網頁傳來的 JSON 成績資料
+  var data = JSON.parse(e.postData.contents);
+  var rowData = [
+    data.className || "",
+    data.seat || "",
+    data.name || "",
+    data.s1 || "-",
+    data.s2 || "-",
+    data.avgP1 ?? "-",
+    data.s3 || "-",
+    data.s4 || "-",
+    data.avgP2 ?? "-",
+    data.avgTotal ?? "-",
+    data.reviewStatus || "-",
+    data.album || "0/4",
+    new Date().toLocaleString("zh-TW", { timeZone: "Asia/Taipei", hour12: false })
+  ];
+
+  // 同班級＋座號＋姓名已有紀錄則覆寫更新，無則新增
+  var rows = sheet.getDataRange().getValues();
+  var foundRow = -1;
+  for (var i = 1; i < rows.length; i++) {
+    if (
+      String(rows[i][0]) === String(data.className) &&
+      String(rows[i][1]) === String(data.seat) &&
+      String(rows[i][2]) === String(data.name)
+    ) {
+      foundRow = i + 1;
+      break;
+    }
+  }
+
+  if (foundRow > 0) {
+    sheet.getRange(foundRow, 1, 1, rowData.length).setValues([rowData]);
+  } else {
+    sheet.appendRow(rowData);
+  }
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: "ok" }))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+
+        // 載入已儲存的 Google 試算表網址
+        async function loadSheetUrlConfig() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const paramUrl = params.get('sheet');
+                if (paramUrl && paramUrl.startsWith('https://script.google.com/')) {
+                    activeSheetUrl = paramUrl;
+                    localStorage.setItem(SHEET_STORAGE_KEY, paramUrl);
+                } else {
+                    const saved = localStorage.getItem(SHEET_STORAGE_KEY);
+                    if (saved) activeSheetUrl = saved;
+                }
+
+                if (isCloud && currentUser) {
+                    const cfgRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'unit4_sheet');
+                    const snap = await getDoc(cfgRef);
+                    if (snap.exists() && snap.data().url) {
+                        activeSheetUrl = snap.data().url;
+                        localStorage.setItem(SHEET_STORAGE_KEY, activeSheetUrl);
+                    }
+                }
+            } catch (err) {
+                console.warn("讀取試算表網址設定略過：", err);
+            }
+            if (window.app && window.app.refreshSheetUI) window.app.refreshSheetUI();
+        }
+
+        // 將第四單元學生成績自動 POST 回傳至 Google 試算表
+        async function syncStudentToSheet(record) {
+            if (!activeSheetUrl) return;
+            try {
+                const a = computeAverages(record);
+                const fmt = (sid) => {
+                    const r = record.stages?.[sid];
+                    if (!r?.completed) return "-";
+                    return `${r.score}(錯${r.wrongCount ?? (r.total - r.correct)})`;
+                };
+                const passed = [1, 2, 3, 4].filter(sid => record.stages?.[sid]?.completed && (record.stages[sid].wrongCount ?? 0) > 0 && record.stages[sid].wrongReviewPassed);
+                const drawn = Object.keys(record.gacha || {}).length;
+                const payload = {
+                    className: record.className,
+                    seat: record.seat,
+                    name: record.name,
+                    s1: fmt(1),
+                    s2: fmt(2),
+                    avgP1: a.avgP1 ?? "-",
+                    s3: fmt(3),
+                    s4: fmt(4),
+                    avgP2: a.avgP2 ?? "-",
+                    avgTotal: a.avgTotal ?? "-",
+                    reviewStatus: passed.length ? `關${passed.join(',')}已全對` : "-",
+                    album: `${drawn}/4${record.hiddenUnlocked ? '+隱藏版' : ''}`
+                };
+
+                await fetch(activeSheetUrl, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify(payload)
+                });
+            } catch (err) {
+                console.warn("回傳 Google 試算表失敗：", err);
+            }
+        }
+
+        async function initFirebase() {
+            try {
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    const cfg = JSON.parse(__firebase_config);
+                    const fbApp = initializeApp(cfg);
+                    db = getFirestore(fbApp);
+                    auth = getAuth(fbApp);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                        currentUser = cred.user;
+                    } else {
+                        const cred = await signInAnonymously(auth);
+                        currentUser = cred.user;
+                    }
+                    isCloud = true;
+                    await loadSheetUrlConfig();
+                    updateConnectionBanner();
+                    return;
+                }
+            } catch (err) {
+                console.warn("Firebase 初始化失敗，切換為本機＋試算表模式：", err);
+            }
+            await loadSheetUrlConfig();
+            updateConnectionBanner();
+        }
+
+        // ==========================================
+        // 6. 成績計算輔助函式
+        // ==========================================
+        function computeAverages(student) {
+            const st = student.stages || {};
+            const s1 = st[1]?.completed ? st[1].score : null;
+            const s2 = st[2]?.completed ? st[2].score : null;
+            const s3 = st[3]?.completed ? st[3].score : null;
+            const s4 = st[4]?.completed ? st[4].score : null;
+
+            const p1Scores = [s1, s2].filter(v => v !== null);
+            const p2Scores = [s3, s4].filter(v => v !== null);
+            const allScores = [s1, s2, s3, s4].filter(v => v !== null);
+
+            const avgP1 = p1Scores.length ? Math.round(p1Scores.reduce((a, b) => a + b, 0) / p1Scores.length) : null;
+            const avgP2 = p2Scores.length ? Math.round(p2Scores.reduce((a, b) => a + b, 0) / p2Scores.length) : null;
+            const avgTotal = allScores.length ? Math.round(allScores.reduce((a, b) => a + b, 0) / allScores.length) : null;
+
+            return { s1, s2, s3, s4, avgP1, avgP2, avgTotal };
+        }
+
+        // ==========================================
+        // 7. 主應用程式控制器
+        // ==========================================
+        const app = {
+            student: null,
+            activeStageId: null,
+            quizMode: 'normal', // 'normal' | 'wrong_review'
+            quizQuestions: [],
+            qIndex: 0,
+            tempAnswers: [],
+            qAnswered: false,
+            isQuizLocked: false,
+            activeWrongTab: 1,
+            gachaStageId: null,
+            gachaFlipped: false,
+            justUnlockedHidden: false,
+            teacherStudents: [],
+            unsubTeacher: null,
+            confirmFn: null,
+
+            toast(msg) {
+                const el = document.getElementById('toast-box');
+                el.textContent = msg;
+                el.classList.remove('hidden');
+                clearTimeout(this._t);
+                this._t = setTimeout(() => el.classList.add('hidden'), 2800);
+            },
+
+            toggleSound() {
+                audio.enabled = !audio.enabled;
+                document.getElementById('sound-icon').textContent = audio.enabled ? '🔊' : '🔇';
+                if (audio.enabled) audio.click();
+            },
+
+            // 控制作答中嚴格鎖定頂部導覽列
+            setNavLock(locked, progressText = '') {
+                this.isQuizLocked = locked;
+                const lockBar = document.getElementById('nav-lock-bar');
+                const logo = document.getElementById('nav-logo');
+                const pill = document.getElementById('nav-student-pill');
+                const wrongBtn = document.getElementById('nav-wrong-btn');
+                const albumBtn = document.getElementById('nav-album-btn');
+                const teacherBtn = document.getElementById('nav-teacher-btn');
+
+                if (locked) {
+                    lockBar.classList.remove('hidden');
+                    lockBar.classList.add('flex');
+                    if (progressText) document.getElementById('nav-lock-progress').textContent = progressText;
+                    logo.classList.remove('cursor-pointer');
+                    pill.classList.add('hidden'); pill.classList.remove('flex');
+                    wrongBtn.classList.add('hidden'); wrongBtn.classList.remove('flex');
+                    albumBtn.classList.add('hidden'); albumBtn.classList.remove('flex');
+                    teacherBtn.classList.add('hidden'); teacherBtn.classList.remove('flex');
+                } else {
+                    lockBar.classList.add('hidden');
+                    lockBar.classList.remove('flex');
+                    logo.classList.add('cursor-pointer');
+                    teacherBtn.classList.remove('hidden'); teacherBtn.classList.add('flex');
+                    this.updateNavUI();
+                }
+            },
+
+            showView(id) {
+                ['view-login', 'view-map', 'view-quiz', 'view-wrong-bank', 'view-album', 'view-teacher'].forEach(v => {
+                    document.getElementById(v).classList.add('hidden');
+                });
+                document.getElementById(id).classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            },
+
+            goHome() {
+                if (this.isQuizLocked) return;
+                audio.click();
+                if (this.student) this.showMap();
+                else this.showView('view-login');
+            },
+
+            canDrawGacha(stageId) {
+                if (!this.student) return false;
+                const rec = this.student.stages?.[stageId];
+                if (!rec || !rec.completed) return false;
+                if (this.student.gacha?.[stageId]) return false;
+                const wrongCount = rec.wrongCount ?? (rec.total - rec.correct);
+                return wrongCount <= 3 || !!rec.wrongReviewPassed;
+            },
+
+            getTotalWrongCount() {
+                if (!this.student?.stages) return 0;
+                return [1, 2, 3, 4].reduce((sum, sid) => {
+                    const rec = this.student.stages[sid];
+                    return sum + (rec?.wrongIndices?.length || 0);
+                }, 0);
+            },
+
+            // ---------- 學生登入 ----------
+            async handleLogin(e) {
+                e.preventDefault();
+                audio.click();
+                const className = document.getElementById('login-class').value.trim();
+                const seat = Number(document.getElementById('login-seat').value.trim());
+                const name = document.getElementById('login-name').value.trim();
+                if (!className || !seat || !name) return;
+
+                const btn = document.getElementById('btn-login');
+                btn.disabled = true;
+                btn.textContent = "準備風之飛艇中...";
+
+                const safeKey = encodeURIComponent(`${className}_${seat}_${name}`.replace(/[\/\.#\$\[\]]/g, '_'));
+
+                try {
+                    let record = null;
+                    if (isCloud && currentUser) {
+                        const ref = doc(db, 'artifacts', appId, 'public', 'data', COLLECTION_NAME, safeKey);
+                        const snap = await getDoc(ref);
+                        if (snap.exists()) record = snap.data();
+                    } else if (memoryStore[safeKey]) {
+                        record = JSON.parse(JSON.stringify(memoryStore[safeKey]));
+                    }
+
+                    if (!record) {
+                        record = {
+                            id: safeKey,
+                            className,
+                            seat,
+                            name,
+                            stages: {},
+                            gacha: {},
+                            hiddenUnlocked: false,
+                            avgP1: null,
+                            avgP2: null,
+                            avgTotal: null,
+                            updatedAt: new Date().toISOString()
+                        };
+                        await this.saveStudent(record);
+                    }
+
+                    this.student = record;
+                    this.updateNavUI();
+                    this.showMap();
+                    this.toast(`歡迎登上風之飛艇，${className} ${name}！`);
+                } catch (err) {
+                    console.error(err);
+                    this.toast("連線發生錯誤，請稍後再試");
+                } finally {
+                    btn.disabled = false;
+                    btn.textContent = "乘風出發！ →";
+                }
+            },
+
+            async saveStudent(record) {
+                const avgs = computeAverages(record);
+                record.avgP1 = avgs.avgP1;
+                record.avgP2 = avgs.avgP2;
+                record.avgTotal = avgs.avgTotal;
+                record.updatedAt = new Date().toISOString();
+
+                if (isCloud && currentUser) {
+                    const ref = doc(db, 'artifacts', appId, 'public', 'data', COLLECTION_NAME, record.id);
+                    await setDoc(ref, record);
+                } else {
+                    memoryStore[record.id] = JSON.parse(JSON.stringify(record));
+                    persistLocalStore();
+                }
+
+                // 若已設定 Google 試算表網址且至少完成一關，自動同步回傳至試算表
+                const hasAnyStage = [1, 2, 3, 4].some(id => record.stages?.[id]?.completed);
+                if (hasAnyStage) {
+                    syncStudentToSheet(record);
+                }
+            },
+
+            updateNavUI() {
+                if (this.isQuizLocked) return;
+                const pill = document.getElementById('nav-student-pill');
+                const wrongBtn = document.getElementById('nav-wrong-btn');
+                const albumBtn = document.getElementById('nav-album-btn');
+                if (this.student) {
+                    pill.classList.remove('hidden'); pill.classList.add('flex');
+                    wrongBtn.classList.remove('hidden'); wrongBtn.classList.add('flex');
+                    albumBtn.classList.remove('hidden'); albumBtn.classList.add('flex');
+                    document.getElementById('nav-student-text').textContent = `${this.student.className}・${this.student.seat}號 ${this.student.name}`;
+                    document.getElementById('nav-wrong-count').textContent = this.getTotalWrongCount();
+                    const drawnCount = Object.keys(this.student.gacha || {}).length;
+                    document.getElementById('nav-album-count').textContent = `${drawnCount}/4${this.student.hiddenUnlocked ? '+👑' : ''}`;
+                } else {
+                    pill.classList.add('hidden'); pill.classList.remove('flex');
+                    wrongBtn.classList.add('hidden'); wrongBtn.classList.remove('flex');
+                    albumBtn.classList.add('hidden'); albumBtn.classList.remove('flex');
+                }
+            },
+
+            logoutStudent() {
+                audio.click();
+                this.student = null;
+                this.updateNavUI();
+                document.getElementById('login-form').reset();
+                this.showView('view-login');
+            },
+
+            // ---------- 探險地圖渲染 ----------
+            showMap() {
+                if (!this.student) return this.showView('view-login');
+                this.showView('view-map');
+                this.updateNavUI();
+
+                const s = this.student;
+                const avgs = computeAverages(s);
+                const doneCount = [1, 2, 3, 4].filter(id => s.stages?.[id]?.completed).length;
+                const drawnCount = Object.keys(s.gacha || {}).length;
+
+                document.getElementById('map-welcome').textContent = `${s.name}，歡迎展開臺灣進行式之旅！`;
+                document.getElementById('map-avg-p1').textContent = avgs.avgP1 !== null ? `${avgs.avgP1}分` : '-';
+                document.getElementById('map-avg-p2').textContent = avgs.avgP2 !== null ? `${avgs.avgP2}分` : '-';
+                document.getElementById('map-avg-total').textContent = avgs.avgTotal !== null ? `${avgs.avgTotal}分` : '-';
+
+                document.getElementById('map-progress-bar').style.width = `${(doneCount / 4) * 100}%`;
+                document.getElementById('map-progress-text').textContent = `已完成 ${doneCount} / 4 關（已收集 ${drawnCount} / 4 張圖鑑）`;
+
+                const syncBadge = document.getElementById('sync-badge');
+                if (doneCount > 0) syncBadge.classList.remove('hidden');
+                else syncBadge.classList.add('hidden');
+
+                const p1Done = !!(s.stages?.[1]?.completed && s.stages?.[2]?.completed);
+                const p2Done = !!(s.stages?.[3]?.completed && s.stages?.[4]?.completed);
+                const p1El = document.getElementById('unit-p1-status');
+                const p2El = document.getElementById('unit-p2-status');
+                p1El.textContent = p1Done ? `✓ 上篇完成（平均 ${avgs.avgP1} 分）` : '挑戰中';
+                p1El.className = `text-xs font-black px-3 py-1 rounded-full ${p1Done ? 'bg-[#DCF0E6] text-[#1D6B52]' : 'bg-[#EFE8D8] text-[#6B5A47]'}`;
+                p2El.textContent = p2Done ? `✓ 下篇完成（平均 ${avgs.avgP2} 分）` : '挑戰中';
+                p2El.className = `text-xs font-black px-3 py-1 rounded-full ${p2Done ? 'bg-[#DCF0E6] text-[#1D6B52]' : 'bg-[#EFE8D8] text-[#6B5A47]'}`;
+
+                const masterBanner = document.getElementById('banner-master');
+                if (s.hiddenUnlocked) {
+                    masterBanner.classList.remove('hidden');
+                    document.getElementById('map-hidden-hint').textContent = "👑 隱藏版傳說繪本圖鑑已解鎖！";
+                } else {
+                    masterBanner.classList.add('hidden');
+                    document.getElementById('map-hidden-hint').textContent = "✨ 集滿 4 張繪本圖鑑即可解鎖隱藏版傳說圖鑑！";
+                }
+
+                const renderCard = (st) => {
+                    const rec = s.stages?.[st.id];
+                    const isDone = !!rec?.completed;
+                    const wrongCount = rec ? (rec.wrongCount ?? (rec.total - rec.correct)) : 0;
+                    const gachaRec = s.gacha?.[st.id];
+                    const cardInfo = CARDS[st.cardId];
+                    const eligible = this.canDrawGacha(st.id);
+
+                    return `
+                        <div class="ghibli-card rounded-[2rem] p-5 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="px-3 py-1 rounded-full text-xs font-black ${st.badgeClass}">關卡 ${st.id}・${st.type === 'tf' ? '是非題' : '選擇題'}</span>
+                                    ${isDone
+                                        ? `<span class="px-3 py-1 rounded-full text-xs font-black bg-[#DCF0E6] text-[#1D6B52]">✓ ${rec.score}分（錯${wrongCount}題）</span>`
+                                        : `<span class="px-3 py-1 rounded-full text-xs font-black bg-[#FDF0D5] text-[#9C610B]">✨ 尚未作答</span>`
+                                    }
+                                </div>
+                                <div class="flex items-center gap-3.5 mb-4">
+                                    <div class="w-14 h-14 shrink-0 rounded-2xl bg-gradient-to-br ${st.headerGrad} text-white flex items-center justify-center text-3xl shadow-md">
+                                        ${st.icon}
+                                    </div>
+                                    <div>
+                                        <h4 class="font-story text-lg font-black text-[#2F2A24]">${st.title}</h4>
+                                        <p class="text-xs font-bold text-[#6B5A47]">${st.subtitle}</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2.5">
+                                ${!isDone ? `
+                                    <button onclick="app.startStage(${st.id})" class="w-full btn-3d ${st.part === 'p1' ? 'btn-3d-moss' : 'btn-3d-sky'} text-white py-3 rounded-2xl font-black text-sm">
+                                        🍃 開始挑戰（15 題・限 1 次）
+                                    </button>
+                                ` : `
+                                    <button onclick="app.viewReview(${st.id})" class="w-full btn-3d btn-3d-cream text-[#4D382A] py-2.5 rounded-2xl font-black text-sm">
+                                        📖 查看結算與課本解析
+                                    </button>
+                                `}
+
+                                ${eligible ? `
+                                    <button onclick="app.openGacha(${st.id})" class="w-full btn-3d btn-3d-honey text-white py-3 rounded-2xl font-black text-sm animate-bounce">
+                                        🎴 ${rec.wrongReviewPassed && wrongCount > 3 ? '錯題全對解鎖！立即補抽' : '達標！立即抽繪本圖鑑'}
+                                    </button>
+                                ` : gachaRec ? `
+                                    <div class="bg-[#FDF4E1] border-2 border-[#EBD09B] rounded-2xl px-3 py-2 text-center text-xs font-black text-[#7D500C]">
+                                        🃏 已獲得：[${gachaRec.tier}] ${cardInfo.name}
+                                    </div>
+                                ` : isDone && wrongCount > 3 ? `
+                                    <button onclick="app.openWrongBank(${st.id})" class="w-full btn-3d btn-3d-terra text-white py-2.5 rounded-2xl font-black text-xs">
+                                        😢 錯超過 3 題無法抽卡 → 前往錯題筆記本補抽
+                                    </button>
+                                ` : `
+                                    <div class="bg-[#F6F0E4] border-2 border-dashed border-[#D8CBB3] rounded-2xl px-3 py-2 text-center text-xs font-bold text-[#8A7963]">
+                                        🔒 錯 3 題以內（或錯題複習全對）可抽卡
+                                    </div>
+                                `}
+                            </div>
+                        </div>
+                    `;
+                };
+
+                document.getElementById('grid-unit-p1').innerHTML = STAGES.filter(x => x.part === 'p1').map(renderCard).join('');
+                document.getElementById('grid-unit-p2').innerHTML = STAGES.filter(x => x.part === 'p2').map(renderCard).join('');
+            },
+
+            // ---------- 正式關卡作答（嚴格鎖定不可跳出） ----------
+            startStage(stageId) {
+                audio.click();
+                if (this.student.stages?.[stageId]?.completed) return this.viewReview(stageId);
+
+                const st = STAGES.find(x => x.id === stageId);
+                this.activeStageId = stageId;
+                this.quizMode = 'normal';
+                this.quizQuestions = st.questions.map((q, idx) => ({ ...q, origIndex: idx }));
+                this.qIndex = 0;
+                this.tempAnswers = [];
+                this.qAnswered = false;
+
+                document.getElementById('quiz-header').className = `bg-gradient-to-r ${st.headerGrad} text-white p-5 sm:p-6 flex items-center justify-between gap-3`;
+                document.getElementById('quiz-badge').textContent = `關卡 ${st.id}・${st.type === 'tf' ? '是非題' : '選擇題'}`;
+                document.getElementById('quiz-title').textContent = `${st.icon} ${st.title}`;
+                document.getElementById('btn-quiz-back-map').classList.add('hidden');
+
+                document.getElementById('quiz-play-area').classList.remove('hidden');
+                document.getElementById('quiz-review-area').classList.add('hidden');
+                this.setNavLock(true, `1/${this.quizQuestions.length}`);
+                this.showView('view-quiz');
+                this.renderQuestion();
+            },
+
+            // ---------- 錯題複習測驗（同樣嚴格鎖定不可跳出） ----------
+            startWrongReview(stageId) {
+                audio.click();
+                const st = STAGES.find(x => x.id === stageId);
+                const rec = this.student.stages?.[stageId];
+                if (!rec || !rec.wrongIndices?.length) return this.toast("這一關沒有錯題需要複習喔！");
+
+                this.activeStageId = stageId;
+                this.quizMode = 'wrong_review';
+                this.quizQuestions = rec.wrongIndices.map(idx => ({ ...st.questions[idx], origIndex: idx }));
+                this.qIndex = 0;
+                this.tempAnswers = [];
+                this.qAnswered = false;
+
+                document.getElementById('quiz-header').className = `bg-gradient-to-r from-[#C85A43] to-[#D48D1E] text-white p-5 sm:p-6 flex items-center justify-between gap-3`;
+                document.getElementById('quiz-badge').textContent = `🔥 錯題複習挑戰・關卡 ${st.id}`;
+                document.getElementById('quiz-title').textContent = `${st.title}（全對即可解鎖補抽）`;
+                document.getElementById('btn-quiz-back-map').classList.add('hidden');
+
+                document.getElementById('quiz-play-area').classList.remove('hidden');
+                document.getElementById('quiz-review-area').classList.add('hidden');
+                this.setNavLock(true, `錯題 1/${this.quizQuestions.length}`);
+                this.showView('view-quiz');
+                this.renderQuestion();
+            },
+
+            renderQuestion() {
+                const st = STAGES.find(x => x.id === this.activeStageId);
+                const qObj = this.quizQuestions[this.qIndex];
+                const total = this.quizQuestions.length;
+                this.qAnswered = false;
+
+                const prefix = this.quizMode === 'wrong_review' ? '錯題 ' : '';
+                document.getElementById('nav-lock-progress').textContent = `${prefix}${this.qIndex + 1}/${total}`;
+                document.getElementById('quiz-counter').textContent = `第 ${this.qIndex + 1} 題 / 共 ${total} 題`;
+                document.getElementById('quiz-progress-bar').style.width = `${((this.qIndex + 1) / total) * 100}%`;
+
+                document.getElementById('quiz-dots').innerHTML = this.quizQuestions.map((q, i) => {
+                    let cls = "bg-[#DED3BE]";
+                    if (i < this.qIndex) cls = this.tempAnswers[i] === q.answer ? "bg-[#4E8E64]" : "bg-[#C85A43]";
+                    else if (i === this.qIndex) cls = "bg-[#D99B26] scale-125";
+                    return `<span class="w-2.5 h-2.5 rounded-full transition ${cls}"></span>`;
+                }).join('');
+
+                document.getElementById('quiz-q-text').textContent = qObj.q;
+                document.getElementById('quiz-feedback').classList.add('hidden');
+                document.getElementById('btn-quiz-next').classList.add('hidden');
+
+                const optBox = document.getElementById('quiz-options');
+                if (st.type === 'tf') {
+                    optBox.className = "grid grid-cols-2 gap-4 mb-6";
+                    optBox.innerHTML = `
+                        <button id="opt-true" onclick="app.selectAnswer(true)" class="btn-3d btn-3d-cream py-6 rounded-2xl font-black text-xl sm:text-2xl text-[#2F6F4E] hover:bg-[#EFF5EE] hover:border-[#5B8E6D] transition">
+                            ⭕ 正確
+                        </button>
+                        <button id="opt-false" onclick="app.selectAnswer(false)" class="btn-3d btn-3d-cream py-6 rounded-2xl font-black text-xl sm:text-2xl text-[#B84A35] hover:bg-[#FDF0EC] hover:border-[#DC725B] transition">
+                            ❌ 錯誤
+                        </button>
+                    `;
+                } else {
+                    const labels = ['A', 'B', 'C', 'D'];
+                    optBox.className = "space-y-3 mb-6";
+                    optBox.innerHTML = qObj.options.map((opt, idx) => `
+                        <button id="opt-${idx}" onclick="app.selectAnswer(${idx})"
+                            class="w-full text-left p-4 rounded-2xl border-2 border-[#D8CBB3] bg-[#FFFDF8] hover:border-[#4A8DB7] hover:bg-[#EDF6FB] font-bold text-[#2F2A24] flex items-center gap-3 transition shadow-sm">
+                            <span class="w-8 h-8 shrink-0 rounded-xl bg-[#E6F2FA] text-[#285B7B] font-black flex items-center justify-center">${labels[idx]}</span>
+                            <span class="text-sm sm:text-base">${opt}</span>
+                        </button>
+                    `).join('');
+                }
+            },
+
+            selectAnswer(val) {
+                if (this.qAnswered) return;
+                this.qAnswered = true;
+                this.tempAnswers[this.qIndex] = val;
+
+                const st = STAGES.find(x => x.id === this.activeStageId);
+                const qObj = this.quizQuestions[this.qIndex];
+                const isRight = val === qObj.answer;
+
+                if (isRight) audio.correct();
+                else audio.wrong();
+
+                if (st.type === 'tf') {
+                    [true, false].forEach(b => {
+                        const btn = document.getElementById(`opt-${b}`);
+                        btn.disabled = true;
+                        if (b === qObj.answer) btn.classList.add('border-[#3F8E62]', 'bg-[#E2F3E9]', 'ring-4', 'ring-[#BBE0CB]');
+                        else if (b === val && !isRight) btn.classList.add('border-[#C85A43]', 'bg-[#FCECE8]');
+                        else btn.classList.add('opacity-45');
+                    });
+                } else {
+                    qObj.options.forEach((_, idx) => {
+                        const btn = document.getElementById(`opt-${idx}`);
+                        btn.disabled = true;
+                        btn.classList.remove('hover:border-[#4A8DB7]', 'hover:bg-[#EDF6FB]');
+                        if (idx === qObj.answer) btn.classList.add('border-[#3F8E62]', 'bg-[#E8F5ED]', 'text-[#1E4D34]');
+                        else if (idx === val && !isRight) btn.classList.add('border-[#C85A43]', 'bg-[#FCECE8]', 'text-[#8C2F1E]');
+                        else btn.classList.add('opacity-45');
+                    });
+                }
+
+                const fb = document.getElementById('quiz-feedback');
+                fb.classList.remove('hidden', 'bg-[#E8F5ED]', 'border-[#8AC4A0]', 'text-[#1E4D34]', 'bg-[#FCECE8]', 'border-[#E09B8C]', 'text-[#8C2F1E]');
+                if (isRight) {
+                    fb.classList.add('bg-[#E8F5ED]', 'border-[#8AC4A0]', 'text-[#1E4D34]');
+                    document.getElementById('quiz-fb-title').textContent = "🌿 答對了！觀念非常清楚！";
+                } else {
+                    fb.classList.add('bg-[#FCECE8]', 'border-[#E09B8C]', 'text-[#8C2F1E]');
+                    const ansText = st.type === 'tf' ? (qObj.answer ? '⭕ 正確' : '❌ 錯誤') : `(${['A','B','C','D'][qObj.answer]})`;
+                    document.getElementById('quiz-fb-title').textContent = `💡 再複習一下！正確答案是 ${ansText}`;
+                }
+                document.getElementById('quiz-fb-exp').textContent = `【課本重點解析】${qObj.exp}`;
+
+                const nextBtn = document.getElementById('btn-quiz-next');
+                nextBtn.classList.remove('hidden');
+                const isLast = this.qIndex === this.quizQuestions.length - 1;
+                nextBtn.textContent = isLast
+                    ? (this.quizMode === 'wrong_review' ? "✓ 完成錯題複習並結算" : "✓ 完成本關並結算回傳")
+                    : "下一題 →";
+            },
+
+            async nextQuestion() {
+                audio.click();
+                if (this.qIndex < this.quizQuestions.length - 1) {
+                    this.qIndex++;
+                    this.renderQuestion();
+                } else {
+                    if (this.quizMode === 'wrong_review') await this.finishWrongReview();
+                    else await this.finishStage();
+                }
+            },
+
+            async finishStage() {
+                const st = STAGES.find(x => x.id === this.activeStageId);
+                let correct = 0;
+                const wrongIndices = [];
+                st.questions.forEach((q, i) => {
+                    if (this.tempAnswers[i] === q.answer) correct++;
+                    else wrongIndices.push(i);
+                });
+                const wrongCount = wrongIndices.length;
+                const score = Math.round((correct / st.questions.length) * 100);
+
+                if (!this.student.stages) this.student.stages = {};
+                this.student.stages[st.id] = {
+                    completed: true,
+                    score,
+                    correct,
+                    wrongCount,
+                    total: st.questions.length,
+                    answers: [...this.tempAnswers],
+                    wrongIndices,
+                    wrongReviewPassed: wrongCount === 0
+                };
+
+                await this.saveStudent(this.student);
+                this.setNavLock(false);
+                this.viewReview(st.id);
+
+                const p1Done = !!(this.student.stages[1]?.completed && this.student.stages[2]?.completed);
+                const p2Done = !!(this.student.stages[3]?.completed && this.student.stages[4]?.completed);
+                if (st.part === 'p1' && p1Done) this.toast("✅ 第四單元上篇（4-1・4-2）成績已回傳給老師！");
+                else if (st.part === 'p2' && p2Done) this.toast("✅ 第四單元下篇（4-3・探究）成績已回傳給老師！");
+                else this.toast(`關卡 ${st.id} 完成（${score} 分）！紀錄已自動同步！`);
+            },
+
+            async finishWrongReview() {
+                const st = STAGES.find(x => x.id === this.activeStageId);
+                let rightCount = 0;
+                this.quizQuestions.forEach((q, i) => {
+                    if (this.tempAnswers[i] === q.answer) rightCount++;
+                });
+                const allCorrect = rightCount === this.quizQuestions.length;
+
+                if (allCorrect) {
+                    this.student.stages[st.id].wrongReviewPassed = true;
+                    await this.saveStudent(this.student);
+                    audio.hiddenUnlock();
+                    launchConfetti(90);
+                    this.toast("🎉 錯題複習 100% 全對！已解鎖本關抽卡資格！");
+                } else {
+                    this.toast(`本次錯題複習答對 ${rightCount}/${this.quizQuestions.length} 題，全部答對就能補抽喔！`);
+                }
+
+                this.setNavLock(false);
+                this.viewReview(st.id);
+            },
+
+            // ---------- 結算與解析回顧 ----------
+            viewReview(stageId) {
+                this.activeStageId = stageId;
+                const st = STAGES.find(x => x.id === stageId);
+                const rec = this.student.stages?.[stageId];
+                if (!rec) return this.showMap();
+
+                const wrongCount = rec.wrongCount ?? (rec.total - rec.correct);
+                const gachaRec = this.student.gacha?.[stageId];
+                const eligible = this.canDrawGacha(stageId);
+
+                document.getElementById('quiz-header').className = `bg-gradient-to-r ${st.headerGrad} text-white p-5 sm:p-6 flex items-center justify-between gap-3`;
+                document.getElementById('quiz-badge').textContent = `關卡 ${st.id}・結算與題目解析`;
+                document.getElementById('quiz-title').textContent = `${st.icon} ${st.title}`;
+                document.getElementById('btn-quiz-back-map').classList.remove('hidden');
+
+                document.getElementById('review-score').textContent = rec.score;
+                document.getElementById('review-wrong-summary').textContent = `（答對 ${rec.correct} 題 / 答錯 ${wrongCount} 題）`;
+
+                const gachaBtn = document.getElementById('btn-review-gacha');
+                const wrongBtn = document.getElementById('btn-review-wrongbank');
+                const statusMsg = document.getElementById('review-gacha-status-msg');
+
+                gachaBtn.classList.add('hidden');
+                wrongBtn.classList.add('hidden');
+
+                if (gachaRec) {
+                    statusMsg.className = "rounded-xl p-3.5 text-sm font-black border-2 bg-[#FDF4E1] border-[#EBD09B] text-[#7D500C]";
+                    statusMsg.textContent = `🃏 本關繪本圖鑑已領取：[${gachaRec.tier}] ${CARDS[st.cardId].name}（每關限抽 1 次）`;
+                    if (wrongCount > 0) wrongBtn.classList.remove('hidden');
+                } else if (eligible) {
+                    gachaBtn.classList.remove('hidden');
+                    if (wrongCount <= 3) {
+                        gachaBtn.textContent = "🎴 立即抽繪本卡！";
+                        statusMsg.className = "rounded-xl p-3.5 text-sm font-black border-2 bg-[#E8F5ED] border-[#8AC4A0] text-[#1E4D34]";
+                        statusMsg.textContent = `🎉 恭喜達標！答錯 ${wrongCount} 題（符合 3 題以內標準），獲得本關抽卡機會 1 次！`;
+                    } else {
+                        gachaBtn.textContent = "🎴 錯題全對解鎖！立即補抽圖鑑";
+                        statusMsg.className = "rounded-xl p-3.5 text-sm font-black border-2 bg-[#FDF4E1] border-[#E5A935] text-[#7D500C]";
+                        statusMsg.textContent = `🌟 太棒了！你已將本關錯題複習至 100% 全對，立即補領本關繪本圖鑑吧！`;
+                    }
+                } else {
+                    wrongBtn.classList.remove('hidden');
+                    statusMsg.className = "rounded-xl p-3.5 text-sm font-black border-2 bg-[#FCECE8] border-[#E09B8C] text-[#8C2F1E]";
+                    statusMsg.textContent = `😢 錯了 ${wrongCount} 題（超過 3 題抽卡上限），目前無法抽卡！請前往「📖 錯題筆記本」將本關錯題複習至全部答對，即可補領本關抽卡機會！`;
+                }
+
+                const labels = ['A', 'B', 'C', 'D'];
+                document.getElementById('review-list').innerHTML = st.questions.map((q, i) => {
+                    const uAns = rec.answers?.[i];
+                    const isRight = uAns === q.answer;
+                    const uText = st.type === 'tf' ? (uAns ? '⭕ 正確' : '❌ 錯誤') : `(${labels[uAns]}) ${q.options[uAns]}`;
+                    const cText = st.type === 'tf' ? (q.answer ? '⭕ 正確' : '❌ 錯誤') : `(${labels[q.answer]}) ${q.options[q.answer]}`;
+
+                    return `
+                        <div class="p-4 sm:p-5 rounded-2xl border-2 ${isRight ? 'border-[#B8D8C2] bg-[#EFF7F1]' : 'border-[#E6B2A5] bg-[#FDF2EF]'}">
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <span class="font-black text-[#2F2A24] text-sm sm:text-base">Q${i + 1}. ${q.q}</span>
+                                <span class="shrink-0 px-2.5 py-1 rounded-full text-xs font-black ${isRight ? 'bg-[#DCF0E6] text-[#1D6B52]' : 'bg-[#F9DDD6] text-[#9C3A27]'}">
+                                    ${isRight ? '✓ 答對' : '✗ 答錯'}
+                                </span>
+                            </div>
+                            <div class="text-xs sm:text-sm font-bold space-y-1 mb-2">
+                                <div class="${isRight ? 'text-[#2F6F4E]' : 'text-[#B84A35]'}">你的答案：${uText}</div>
+                                ${!isRight ? `<div class="text-[#2F6F4E]">正確答案：${cText}</div>` : ''}
+                            </div>
+                            <div class="text-xs sm:text-sm text-[#4D382A] bg-[#FFFDF8] rounded-xl p-3 border border-[#E4D9C5]">
+                                <strong>📖 課本解析：</strong>${q.exp}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                document.getElementById('quiz-play-area').classList.add('hidden');
+                document.getElementById('quiz-review-area').classList.remove('hidden');
+                this.showView('view-quiz');
+            },
+
+            // ---------- 錯題筆記本 ----------
+            openWrongBank(tabStageId = null) {
+                if (this.isQuizLocked) return;
+                audio.click();
+                if (!this.student) return;
+                if (tabStageId) this.activeWrongTab = tabStageId;
+                this.showView('view-wrong-bank');
+                this.renderWrongBank();
+            },
+
+            switchWrongTab(stageId) {
+                audio.click();
+                this.activeWrongTab = stageId;
+                this.renderWrongBank();
+            },
+
+            renderWrongBank() {
+                const tabsEl = document.getElementById('wrong-tabs');
+                tabsEl.innerHTML = STAGES.map(st => {
+                    const rec = this.student.stages?.[st.id];
+                    const wCount = rec?.wrongIndices?.length || 0;
+                    const active = this.activeWrongTab === st.id;
+                    return `
+                        <button onclick="app.switchWrongTab(${st.id})"
+                            class="p-3 rounded-2xl border-2 font-black text-xs sm:text-sm transition ${active ? 'bg-[#3E2E22] text-white border-[#3E2E22] shadow-md' : 'bg-[#FFFDF7] text-[#4D382A] border-[#D8CBB3] hover:border-[#5B8E6D]'}">
+                            <div>關卡 ${st.id}（${st.type === 'tf' ? '是非' : '選擇'}）</div>
+                            <div class="text-[11px] mt-0.5 ${active ? 'text-[#F0B94B]' : 'text-[#B84A35]'}">
+                                ${rec?.completed ? `錯題 ${wCount} 題${rec.wrongReviewPassed && wCount > 0 ? ' ✓已全對' : ''}` : '尚未作答'}
+                            </div>
+                        </button>
+                    `;
+                }).join('');
+
+                const st = STAGES.find(x => x.id === this.activeWrongTab);
+                const rec = this.student.stages?.[st.id];
+                const contentEl = document.getElementById('wrong-content');
+
+                if (!rec || !rec.completed) {
+                    contentEl.innerHTML = `
+                        <div class="text-center py-10">
+                            <div class="text-5xl mb-3">🗺️</div>
+                            <h3 class="font-story text-lg font-black text-[#4D382A] mb-2">你尚未挑戰「${st.title}」</h3>
+                            <button onclick="app.showMap()" class="btn-3d btn-3d-moss text-white px-6 py-2.5 rounded-2xl font-black text-sm mt-2">
+                                返回地圖開始挑戰
+                            </button>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const wrongIndices = rec.wrongIndices || [];
+                if (wrongIndices.length === 0) {
+                    contentEl.innerHTML = `
+                        <div class="text-center py-10">
+                            <div class="text-5xl mb-3">🏆</div>
+                            <h3 class="font-story text-xl font-black text-[#2F6F4E] mb-1">太神啦！本關 15 題全對，完全沒有錯題！</h3>
+                            <p class="text-sm font-bold text-[#6B5A47]">你已完美掌握「${st.title}」的所有課本重點！</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const eligible = this.canDrawGacha(st.id);
+                const labels = ['A', 'B', 'C', 'D'];
+                const listHtml = wrongIndices.map((qIdx, order) => {
+                    const q = st.questions[qIdx];
+                    const uAns = rec.answers?.[qIdx];
+                    const uText = st.type === 'tf' ? (uAns ? '⭕ 正確' : '❌ 錯誤') : `(${labels[uAns]}) ${q.options[uAns]}`;
+                    const cText = st.type === 'tf' ? (q.answer ? '⭕ 正確' : '❌ 錯誤') : `(${labels[q.answer]}) ${q.options[q.answer]}`;
+                    return `
+                        <div class="p-4 rounded-2xl border-2 border-[#E6B2A5] bg-[#FDF2EF]">
+                            <div class="font-black text-[#2F2A24] text-sm sm:text-base mb-2">錯題 ${order + 1}（原第 ${qIdx + 1} 題）. ${q.q}</div>
+                            <div class="text-xs sm:text-sm font-bold space-y-1 mb-2">
+                                <div class="text-[#B84A35]">當初誤選：${uText}</div>
+                                <div class="text-[#2F6F4E]">正確答案：${cText}</div>
+                            </div>
+                            <div class="text-xs sm:text-sm text-[#4D382A] bg-[#FFFDF8] rounded-xl p-3 border border-[#E4D9C5]">
+                                <strong>📖 課本解析：</strong>${q.exp}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                contentEl.innerHTML = `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b-2 border-[#EDE4D3]">
+                        <div>
+                            <h3 class="font-story text-xl font-black text-[#2F2A24]">${st.icon} ${st.title}（共 ${wrongIndices.length} 題錯題）</h3>
+                            <p class="text-xs font-bold mt-1 ${rec.wrongReviewPassed ? 'text-[#2F6F4E]' : 'text-[#B84A35]'}">
+                                ${rec.wrongReviewPassed ? '✅ 錯題複習已全對通過！' : '🔥 進行錯題複習測驗並 100% 全對，即可解鎖本關補抽卡資格！'}
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            ${eligible ? `
+                                <button onclick="app.openGacha(${st.id})" class="btn-3d btn-3d-honey text-white px-5 py-2.5 rounded-2xl font-black text-sm animate-bounce">
+                                    🎴 立即補抽本關圖鑑
+                                </button>
+                            ` : ''}
+                            <button onclick="app.startWrongReview(${st.id})" class="btn-3d btn-3d-terra text-white px-5 py-2.5 rounded-2xl font-black text-sm">
+                                🔥 開始本關錯題複習測驗（共 ${wrongIndices.length} 題）
+                            </button>
+                        </div>
+                    </div>
+                    <div class="space-y-3.5">${listHtml}</div>
+                `;
+            },
+
+            // ---------- 3D 抽卡與隱藏版解鎖 ----------
+            openGachaFromReview() {
+                this.openGacha(this.activeStageId);
+            },
+
+            openGacha(stageId) {
+                audio.click();
+                if (!this.canDrawGacha(stageId)) {
+                    return this.toast("尚未符合抽卡資格（或已抽過卡）！");
+                }
+
+                this.gachaStageId = stageId;
+                this.gachaFlipped = false;
+                this.justUnlockedHidden = false;
+
+                const rec = this.student.stages[stageId];
+                const wrongCount = rec.wrongCount ?? (rec.total - rec.correct);
+                document.getElementById('gacha-card-3d').classList.remove('rotate-y-180');
+                document.getElementById('btn-gacha-done').classList.add('hidden');
+                document.getElementById('gacha-heading').textContent = "打開風之信封！";
+                document.getElementById('gacha-sub').textContent = wrongCount > 3
+                    ? "錯題全對補抽獎勵！點擊卡包領取森林葉卡"
+                    : `關卡 ${stageId} 得分 ${rec.score} 分（錯 ${wrongCount} 題），點擊翻開繪本圖鑑！`;
+
+                const modal = document.getElementById('modal-gacha');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            },
+
+            async flipGachaCard() {
+                if (this.gachaFlipped) return;
+                this.gachaFlipped = true;
+
+                const st = STAGES.find(x => x.id === this.gachaStageId);
+                const card = CARDS[st.cardId];
+                const rec = this.student.stages[this.gachaStageId];
+                const wrongCount = rec.wrongCount ?? (rec.total - rec.correct);
+                const viaWrongReview = wrongCount > 3;
+                const tier = getCardTierByPerformance(wrongCount, viaWrongReview);
+
+                const back = document.getElementById('gacha-card-back');
+                back.className = `absolute inset-0 backface-hidden rotate-y-180 rounded-[2rem] bg-gradient-to-b ${tier.bg} border-4 ${tier.border} tier-${tier.code} p-5 flex flex-col items-center justify-between text-center`;
+                back.innerHTML = `
+                    <div class="w-full flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-black text-white ${tier.badge}">${tier.label}</span>
+                        <span class="text-sm font-black text-[#D48D1E]">${tier.stars}</span>
+                    </div>
+                    <div class="my-1">${card.svg}</div>
+                    <div>
+                        <div class="text-[11px] font-black text-[#3F6A4F] mb-0.5">${card.tag}</div>
+                        <h4 class="font-story text-lg font-black text-[#2F2A24] mb-1.5">${card.name}</h4>
+                        <p class="text-xs font-bold text-[#5C4433] leading-relaxed bg-white/85 rounded-xl p-2.5 border border-white">${card.desc}</p>
+                    </div>
+                `;
+
+                document.getElementById('gacha-card-3d').classList.add('rotate-y-180');
+                audio.gacha(tier.code);
+                launchConfetti(80);
+
+                document.getElementById('gacha-heading').textContent = `🍃 獲得《${card.name}》！`;
+                document.getElementById('gacha-sub').textContent = `品質評級：${tier.label}`;
+                document.getElementById('btn-gacha-done').classList.remove('hidden');
+
+                if (!this.student.gacha) this.student.gacha = {};
+                this.student.gacha[this.gachaStageId] = { cardId: card.id, tier: tier.code, wrongCount, viaWrongReview };
+
+                const drawnCount = Object.keys(this.student.gacha).length;
+                if (drawnCount >= 4 && !this.student.hiddenUnlocked) {
+                    this.student.hiddenUnlocked = true;
+                    this.justUnlockedHidden = true;
+                }
+
+                await this.saveStudent(this.student);
+                this.updateNavUI();
+            },
+
+            closeGacha() {
+                audio.click();
+                const modal = document.getElementById('modal-gacha');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+
+                if (this.justUnlockedHidden) {
+                    this.justUnlockedHidden = false;
+                    this.openHiddenUnlockModal();
+                } else {
+                    this.showMap();
+                }
+            },
+
+            openHiddenUnlockModal() {
+                document.getElementById('hidden-card-svg').innerHTML = CARDS.hidden.svg;
+                const modal = document.getElementById('modal-hidden-unlock');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                audio.hiddenUnlock();
+                launchConfetti(160);
+            },
+
+            closeHiddenUnlockAndShowCert() {
+                audio.click();
+                const modal = document.getElementById('modal-hidden-unlock');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                this.openCertificate();
+            },
+
+            // ---------- 繪本圖鑑冊 ----------
+            openAlbum() {
+                audio.click();
+                if (!this.student) return;
+                this.showView('view-album');
+
+                const gacha = this.student.gacha || {};
+                const normalIds = ['card_1', 'card_2', 'card_3', 'card_4'];
+
+                document.getElementById('album-normal-grid').innerHTML = normalIds.map(cid => {
+                    const card = CARDS[cid];
+                    const rec = gacha[card.stageId];
+                    if (!rec) {
+                        return `
+                            <div class="rounded-3xl bg-[#F4EDE0] border-2 border-dashed border-[#CBBBA0] p-5 flex flex-col items-center justify-center text-center min-h-[260px]">
+                                <div class="text-4xl mb-2 opacity-45">🔒</div>
+                                <div class="text-xs font-black text-[#6B5A47] mb-1">關卡 ${card.stageId} 專屬繪本圖鑑</div>
+                                <div class="text-xs font-bold text-[#94836E]">完成關卡並抽卡即可解鎖</div>
+                            </div>
+                        `;
+                    }
+                    const tier = getCardTierByPerformance(rec.wrongCount ?? 0, !!rec.viaWrongReview);
+                    return `
+                        <div class="rounded-3xl bg-gradient-to-b ${tier.bg} border-4 ${tier.border} p-4 flex flex-col items-center justify-between text-center shadow-md">
+                            <div class="w-full flex items-center justify-between mb-1">
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-black text-white ${tier.badge}">${tier.label}</span>
+                                <span class="text-xs font-black text-[#D48D1E]">${tier.stars}</span>
+                            </div>
+                            <div class="my-1">${card.svg}</div>
+                            <div>
+                                <div class="text-[11px] font-black text-[#3F6A4F]">${card.tag}</div>
+                                <h4 class="font-story text-base font-black text-[#2F2A24] mb-1">${card.name}</h4>
+                                <p class="text-[11px] font-bold text-[#5C4433] leading-snug bg-white/85 rounded-xl p-2">${card.desc}</p>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                const hiddenSlot = document.getElementById('album-hidden-slot');
+                if (this.student.hiddenUnlocked) {
+                    hiddenSlot.innerHTML = `
+                        <div class="holo-card rounded-[2rem] border-4 border-[#D99B26] p-6 flex flex-col sm:flex-row items-center gap-5 shadow-xl">
+                            <div class="shrink-0">${CARDS.hidden.svg}</div>
+                            <div class="text-center sm:text-left">
+                                <span class="inline-block px-3 py-1 rounded-full bg-[#3E2E22] text-[#FDE9A8] text-xs font-black mb-1.5">👑 UR 傳說隱藏版繪本圖鑑</span>
+                                <h3 class="font-story text-2xl font-black text-[#2F2A24] mb-1">${CARDS.hidden.name}</h3>
+                                <p class="text-xs sm:text-sm font-bold text-[#3E2E22] bg-white/80 rounded-xl p-3 leading-relaxed">
+                                    恭喜集滿 4 張水彩繪本圖鑑！你已完整掌握臺灣多元族群共榮、友善社會與走向世界的精彩故事。
+                                </p>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    const count = Object.keys(gacha).length;
+                    hiddenSlot.innerHTML = `
+                        <div class="rounded-[2rem] bg-[#3E2E22] text-[#E6D8C3] border-4 border-dashed border-[#D99B26]/70 p-6 text-center shadow-lg">
+                            <div class="text-5xl mb-2">🔒</div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-[#D99B26]/25 text-[#FDE9A8] text-xs font-black mb-2">神秘隱藏版繪本圖鑑</span>
+                            <h3 class="font-story text-lg font-black text-white mb-1">集滿 4 張水彩繪本圖鑑即可解鎖隱藏版！</h3>
+                            <p class="text-xs font-bold text-[#C7B7A0]">目前進度：${count} / 4 張</p>
+                        </div>
+                    `;
+                }
+            },
+
+            // ---------- 通關證書 ----------
+            openCertificate() {
+                const s = this.student;
+                if (!s) return;
+                const avgs = computeAverages(s);
+                document.getElementById('cert-student').textContent = `${s.className}・${s.seat}號 ${s.name}`;
+                document.getElementById('cert-p1').textContent = `${avgs.avgP1 ?? 0} 分`;
+                document.getElementById('cert-p2').textContent = `${avgs.avgP2 ?? 0} 分`;
+                document.getElementById('cert-total').textContent = `${avgs.avgTotal ?? 0} 分`;
+
+                const modal = document.getElementById('modal-cert');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            },
+
+            closeCertificate() {
+                audio.click();
+                const modal = document.getElementById('modal-cert');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                this.showMap();
+            },
+
+            // ---------- 老師管理後台 ----------
+            openTeacherLogin() {
+                audio.click();
+                document.getElementById('teacher-pwd').value = '';
+                const modal = document.getElementById('modal-teacher-login');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            },
+
+            closeTeacherLogin() {
+                const modal = document.getElementById('modal-teacher-login');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            },
+
+            handleTeacherLogin(e) {
+                e.preventDefault();
+                if (document.getElementById('teacher-pwd').value.trim() === '1230') {
+                    audio.correct();
+                    this.closeTeacherLogin();
+                    this.enterTeacher();
+                } else {
+                    audio.wrong();
+                    this.toast("密碼錯誤，請再試一次");
+                }
+            },
+
+            enterTeacher() {
+                this.showView('view-teacher');
+                this.refreshSheetUI();
+                if (isCloud && currentUser) {
+                    if (this.unsubTeacher) this.unsubTeacher();
+                    const colRef = collection(db, 'artifacts', appId, 'public', 'data', COLLECTION_NAME);
+                    this.unsubTeacher = onSnapshot(
+                        colRef,
+                        (snap) => {
+                            this.teacherStudents = snap.docs.map(d => d.data());
+                            this.refreshTeacherUI();
+                        },
+                        (err) => {
+                            console.error("監聽學生成績錯誤:", err);
+                            this.toast("讀取雲端成績失敗");
+                        }
+                    );
+                } else {
+                    this.teacherStudents = Object.values(memoryStore);
+                    this.refreshTeacherUI();
+                }
+            },
+
+            exitTeacher() {
+                audio.click();
+                if (this.unsubTeacher) {
+                    this.unsubTeacher();
+                    this.unsubTeacher = null;
+                }
+                this.goHome();
+            },
+
+            // ---------- Google 試算表串接設定與一鍵複製 ----------
+            refreshSheetUI() {
+                const codeEl = document.getElementById('gas-code-content');
+                if (codeEl && !codeEl.textContent) codeEl.textContent = UNIT4_APPS_SCRIPT;
+
+                const input = document.getElementById('sheet-url-input');
+                const badge = document.getElementById('sheet-status-badge');
+                if (input) input.value = activeSheetUrl || '';
+                if (badge) {
+                    if (activeSheetUrl) {
+                        badge.textContent = "✓ 已連結試算表";
+                        badge.className = "px-2.5 py-0.5 rounded-full bg-[#DCF0E6] text-[#1D6B52] text-xs font-black";
+                    } else {
+                        badge.textContent = "尚未設定網址";
+                        badge.className = "px-2.5 py-0.5 rounded-full bg-[#EFE8D8] text-[#6B5A47] text-xs font-black";
+                    }
+                }
+                updateConnectionBanner();
+            },
+
+            toggleSheetPanel() {
+                audio.click();
+                const panel = document.getElementById('teacher-sheet-panel');
+                panel.classList.toggle('hidden');
+                if (!panel.classList.contains('hidden')) {
+                    this.refreshSheetUI();
+                    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            },
+
+            toggleGasPreview() {
+                audio.click();
+                this.refreshSheetUI();
+                document.getElementById('gas-code-preview').classList.toggle('hidden');
+            },
+
+            copyAppsScript() {
+                audio.click();
+                const textarea = document.createElement('textarea');
+                textarea.value = UNIT4_APPS_SCRIPT;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.focus();
+                textarea.select();
+
+                try {
+                    const ok = document.execCommand('copy');
+                    if (ok) {
+                        const label = document.getElementById('copy-gas-label');
+                        label.textContent = "已成功複製！";
+                        this.toast("✅ 已複製第四單元 Apps Script 程式碼，快去貼上吧！");
+                        setTimeout(() => { label.textContent = "一鍵複製程式碼"; }, 2200);
+                    } else {
+                        this.toast("複製失敗，請點「檢視程式碼」手動複製");
+                    }
+                } catch (err) {
+                    console.error("複製程式碼失敗:", err);
+                    this.toast("複製失敗，請點「檢視程式碼」手動複製");
+                } finally {
+                    document.body.removeChild(textarea);
+                }
+            },
+
+            async saveSheetUrl() {
+                audio.click();
+                const url = document.getElementById('sheet-url-input').value.trim();
+                if (url && !url.startsWith('https://script.google.com/')) {
+                    return this.toast("網址格式不正確，請確認開頭為 https://script.google.com/");
+                }
+                activeSheetUrl = url;
+                try {
+                    if (url) localStorage.setItem(SHEET_STORAGE_KEY, url);
+                    else localStorage.removeItem(SHEET_STORAGE_KEY);
+
+                    if (isCloud && currentUser) {
+                        const cfgRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'unit4_sheet');
+                        await setDoc(cfgRef, { url: activeSheetUrl, updatedAt: new Date().toISOString() });
+                    }
+                    this.refreshSheetUI();
+                    this.toast(url ? "✅ 第四單元試算表連結已儲存！學生作答後將自動回傳" : "已清除試算表連結");
+                } catch (err) {
+                    console.error("儲存試算表網址失敗:", err);
+                    this.toast("儲存設定時發生錯誤");
+                }
+            },
+
+            async testSheetUrl() {
+                audio.click();
+                const url = document.getElementById('sheet-url-input').value.trim();
+                if (!url || !url.startsWith('https://script.google.com/')) {
+                    return this.toast("請先貼上正確的 Google Apps Script 網址");
+                }
+                activeSheetUrl = url;
+                try {
+                    await fetch(activeSheetUrl, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: JSON.stringify({
+                            className: "測試班",
+                            seat: 99,
+                            name: "連線測試",
+                            s1: "100(錯0)", s2: "93(錯1)", avgP1: 97,
+                            s3: "87(錯2)", s4: "100(錯0)", avgP2: 94,
+                            avgTotal: 95, reviewStatus: "-", album: "4/4+隱藏版"
+                        })
+                    });
+                    this.toast("🚀 已送出測試資料！請到你的 Google 試算表確認是否出現「連線測試」列");
+                } catch (err) {
+                    console.error("測試回傳失敗:", err);
+                    this.toast("測試傳送失敗，請確認部署權限是否設為「所有人」");
+                }
+            },
+
+            refreshTeacherUI() {
+                const select = document.getElementById('t-filter-class');
+                const prev = select.value;
+                const classes = [...new Set(this.teacherStudents.map(s => s.className))].sort();
+                select.innerHTML = `<option value="ALL">全部班級 (${this.teacherStudents.length}人)</option>` +
+                    classes.map(c => `<option value="${c}">${c}</option>`).join('');
+                if (classes.includes(prev)) select.value = prev;
+
+                this.renderTeacherTable();
+            },
+
+            renderTeacherTable() {
+                const cls = document.getElementById('t-filter-class').value;
+                const sortBy = document.getElementById('t-sort').value;
+
+                let list = this.teacherStudents.map(s => ({ ...s, _avgs: computeAverages(s) }));
+                if (cls !== 'ALL') list = list.filter(s => s.className === cls);
+
+                const totalCount = list.length;
+                const allDoneCount = list.filter(s => [1,2,3,4].every(id => s.stages?.[id]?.completed)).length;
+                const hiddenCount = list.filter(s => s.hiddenUnlocked).length;
+
+                const validTotals = list.map(s => s._avgs.avgTotal).filter(v => v !== null);
+                const classAvg = validTotals.length ? Math.round(validTotals.reduce((a, b) => a + b, 0) / validTotals.length) : 0;
+
+                const validP1 = list.map(s => s._avgs.avgP1).filter(v => v !== null);
+                const validP2 = list.map(s => s._avgs.avgP2).filter(v => v !== null);
+                const cP1 = validP1.length ? Math.round(validP1.reduce((a, b) => a + b, 0) / validP1.length) : '-';
+                const cP2 = validP2.length ? Math.round(validP2.reduce((a, b) => a + b, 0) / validP2.length) : '-';
+
+                document.getElementById('t-stat-done').textContent = `${totalCount} / ${allDoneCount}`;
+                document.getElementById('t-stat-avg').textContent = `${classAvg} 分`;
+                document.getElementById('t-stat-units').textContent = `${cP1} / ${cP2}`;
+                document.getElementById('t-stat-hidden').textContent = `${hiddenCount} 人 👑`;
+
+                list.sort((a, b) => {
+                    if (sortBy === 'seat') return (a.className || '').localeCompare(b.className || '') || (a.seat - b.seat);
+                    if (sortBy === 'avg_desc') return (b._avgs.avgTotal ?? -1) - (a._avgs.avgTotal ?? -1);
+                    if (sortBy === 'avg_asc') return (a._avgs.avgTotal ?? 999) - (b._avgs.avgTotal ?? 999);
+                    if (sortBy === 'time_desc') return (b.updatedAt || '').localeCompare(a.updatedAt || '');
+                    return 0;
+                });
+
+                const tbody = document.getElementById('t-table-body');
+                if (!list.length) {
+                    tbody.innerHTML = `<tr><td colspan="14" class="p-8 text-center text-[#8A7963] font-bold">目前尚無學生作答紀錄</td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = list.map(s => {
+                    const a = s._avgs;
+                    const fmtStage = (sid) => {
+                        const r = s.stages?.[sid];
+                        if (!r?.completed) return '-';
+                        const w = r.wrongCount ?? (r.total - r.correct);
+                        return `${r.score} <span class="text-[11px] text-[#B84A35]">(錯${w})</span>`;
+                    };
+
+                    const passedStages = [1,2,3,4].filter(sid => s.stages?.[sid]?.completed && (s.stages[sid].wrongCount ?? 0) > 0 && s.stages[sid].wrongReviewPassed);
+                    const reviewStatus = passedStages.length
+                        ? `<span class="px-2 py-0.5 rounded-full bg-[#DCF0E6] text-[#1D6B52] text-[11px] font-black">關${passedStages.join(',')}已全對</span>`
+                        : `<span class="text-xs text-[#9E8E78]">-</span>`;
+
+                    const drawn = Object.keys(s.gacha || {}).length;
+                    const albumText = `${drawn}/4${s.hiddenUnlocked ? ' + 隱藏版👑' : ''}`;
+                    const timeStr = s.updatedAt ? new Date(s.updatedAt).toLocaleString('zh-TW', { hour12: false }) : '-';
+
+                    return `
+                        <tr class="hover:bg-[#FAF5E8] transition">
+                            <td class="p-3.5 font-bold text-[#4D382A]">${s.className}</td>
+                            <td class="p-3.5 font-bold text-[#4D382A]">${s.seat}</td>
+                            <td class="p-3.5 font-black text-[#2F2A24]">${s.name}</td>
+                            <td class="p-3.5 text-center font-bold">${fmtStage(1)}</td>
+                            <td class="p-3.5 text-center font-bold">${fmtStage(2)}</td>
+                            <td class="p-3.5 text-center font-black bg-[#EFF5EE] text-[#2F593F]">${a.avgP1 ?? '-'}</td>
+                            <td class="p-3.5 text-center font-bold">${fmtStage(3)}</td>
+                            <td class="p-3.5 text-center font-bold">${fmtStage(4)}</td>
+                            <td class="p-3.5 text-center font-black bg-[#EBF4FA] text-[#285B7B]">${a.avgP2 ?? '-'}</td>
+                            <td class="p-3.5 text-center font-black bg-[#FDF4E1] text-[#8A5608]">${a.avgTotal ?? '-'}</td>
+                            <td class="p-3.5">${reviewStatus}</td>
+                            <td class="p-3.5 font-bold text-xs ${s.hiddenUnlocked ? 'text-[#B87314]' : 'text-[#6B5A47]'}">${albumText}</td>
+                            <td class="p-3.5 text-xs text-[#8A7963]">${timeStr}</td>
+                            <td class="p-3.5 text-center">
+                                <button onclick="app.confirmResetStudent('${s.id}', '${s.name}')" class="px-3 py-1 rounded-xl bg-[#FDF0EC] hover:bg-[#F9DDD6] text-[#B84A35] font-black text-xs border border-[#E6B2A5] transition">
+                                    重設
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            },
+
+            confirmResetStudent(docId, name) {
+                audio.click();
+                this.openConfirm(
+                    "重設學生紀錄",
+                    `確定要清除「${name}」的所有關卡分數與繪本圖鑑紀錄嗎？清除後該學生即可重新作答。`,
+                    async () => {
+                        try {
+                            if (isCloud && currentUser) {
+                                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', COLLECTION_NAME, docId));
+                            } else {
+                                delete memoryStore[docId];
+                                persistLocalStore();
+                                this.teacherStudents = Object.values(memoryStore);
+                                this.refreshTeacherUI();
+                            }
+                            if (this.student && this.student.id === docId) {
+                                this.student = null;
+                                this.updateNavUI();
+                            }
+                            this.toast(`已重設「${name}」的紀錄`);
+                        } catch (err) {
+                            console.error(err);
+                            this.toast("重設失敗，請稍後再試");
+                        }
+                    }
+                );
+            },
+
+            exportCSV() {
+                audio.click();
+                const cls = document.getElementById('t-filter-class').value;
+                let list = this.teacherStudents.map(s => ({ ...s, _avgs: computeAverages(s) }));
+                if (cls !== 'ALL') list = list.filter(s => s.className === cls);
+                if (!list.length) return this.toast("目前沒有資料可以匯出");
+
+                const headers = ["班級", "座號", "姓名", "4-1/4-2是非(錯題數)", "4-1/4-2選擇(錯題數)", "上篇平均", "4-3是非(錯題數)", "4-3選擇(錯題數)", "下篇平均", "總平均", "錯題複習通過關卡", "圖鑑進度", "最後更新時間"];
+                const rows = list.map(s => {
+                    const a = s._avgs;
+                    const fmt = (sid) => {
+                        const r = s.stages?.[sid];
+                        if (!r?.completed) return '';
+                        return `${r.score}(錯${r.wrongCount ?? (r.total - r.correct)})`;
+                    };
+                    const passed = [1,2,3,4].filter(sid => s.stages?.[sid]?.completed && (s.stages[sid].wrongCount ?? 0) > 0 && s.stages[sid].wrongReviewPassed).join('/');
+                    const drawn = Object.keys(s.gacha || {}).length;
+                    const album = `${drawn}/4${s.hiddenUnlocked ? '+隱藏版' : ''}`;
+                    const time = s.updatedAt ? new Date(s.updatedAt).toLocaleString('zh-TW', { hour12: false }) : '';
+                    return [
+                        s.className, s.seat, s.name,
+                        fmt(1), fmt(2), a.avgP1 ?? '',
+                        fmt(3), fmt(4), a.avgP2 ?? '',
+                        a.avgTotal ?? '', passed ? `關${passed}` : '', album, time
+                    ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
+                });
+
+                const csv = "\uFEFF" + [headers.join(','), ...rows].join('\n');
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `南一六上社會第四單元成績單_${new Date().toISOString().slice(0, 10)}.csv`;
+                link.click();
+                URL.revokeObjectURL(url);
+                this.toast("CSV 成績單已匯出！");
+            },
+
+            // ---------- 自訂確認彈窗 ----------
+            openConfirm(title, desc, fn) {
+                document.getElementById('confirm-title').textContent = title;
+                document.getElementById('confirm-desc').textContent = desc;
+                this.confirmFn = fn;
+                const modal = document.getElementById('modal-confirm');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            },
+
+            closeConfirm() {
+                const modal = document.getElementById('modal-confirm');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                this.confirmFn = null;
+            }
+        };
+
+        document.getElementById('btn-confirm-yes').addEventListener('click', async () => {
+            const fn = app.confirmFn;
+            app.closeConfirm();
+            if (fn) await fn();
+        });
+
+        window.app = app;
+        window.addEventListener('DOMContentLoaded', () => {
+            initFirebase();
+        });
+    </script>
+</body>
+</html>
